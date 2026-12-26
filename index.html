@@ -1,1008 +1,1046 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>自动化游戏是什么？— 工厂自动化 / 流水线建造谱系全解</title>
 <meta name="description" content="从 1993 年的连锁机械到 2026 年的元素工厂：一页看懂工厂自动化与流水线建造品类的起源、三条源流、六条分支、36 部代表作、最新动态与设计启示。">
+<!-- 主题：industrial（工业琥珀，WCAG 2.2 AA 校准） -->
 <style>
-  :root{
-    --bg:#0c1117;
-    --bg-soft:#111821;
-    --panel:#151d29;
-    --panel-2:#1a2432;
-    --line:#273446;
-    --line-soft:#1e2a3a;
-    --ink:#e9eef6;
-    --ink-soft:#a7b5c8;
-    --dim:#7a8ba0;
-    --amber:#f2a03d;
-    --amber-soft:rgba(242,160,61,.13);
-    --cyan:#54c8e8;
-    --cyan-soft:rgba(84,200,232,.12);
-    --violet:#a78bfa;
-    --violet-soft:rgba(167,139,250,.13);
-    --green:#6fd08c;
-    --green-soft:rgba(111,208,140,.12);
-    --pink:#f472b6;
-    --pink-soft:rgba(244,114,182,.12);
-    --link:#72b9ff;
-    --mono:"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace;
-    --sans:"Segoe UI","PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
-    --radius:14px;
-    --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 14px 34px -22px rgba(0,0,0,.85);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background-color:var(--bg);color:var(--ink);
-    font-family:var(--sans);font-size:16px;line-height:1.75;
-    -webkit-text-size-adjust:100%;
-    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-    background-size:36px 36px;
-  }
-  a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
-  a:hover{color:var(--amber)}
-  code{font-family:var(--mono);font-size:.9em;background:#1c2736;border:1px solid var(--line-soft);padding:.08em .38em;border-radius:5px;color:#cfe3f7}
-  ::selection{background:rgba(242,160,61,.3)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+:root{
+  --bg:#0c1117;--bg2:#111821;--panel:#151d29;--panel2:#1a2432;--line:#273446;--line2:#33445c;--deep:#090e14;
+  --ink:#e9eef6;--sub:#a7b5c8;--dim:#7f90a6;
+  --gold:#f2a03d;--cyan:#54c8e8;--rose:#f472b6;--green:#6fd08c;--violet:#a78bfa;--orange:#ff9d5c;
+  --link:#8fe3ff;--win:#eef2f7;--win-ink:#0c1117;
+  --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif;
+  --mono:Consolas,"Courier New","SFMono-Regular",monospace;
+  color-scheme:dark;
+}
+/* 主题预设：换皮时整块替换上面的 :root（含 color-scheme），其余样式不动（详见 references/design-system.md）
+   三套配色均已按 WCAG 2.2 AA 校准（正文对比度 ≥ 4.5:1，聚焦环 ≥ 3:1）。
+   paper（暖纸浅色）:
+   --bg:#f6f3ea;--bg2:#fbf8f0;--panel:#fffdf8;--panel2:#f1ece0;--line:#e2dbcb;--line2:#c9bfa8;--deep:#f1ece0;
+   --ink:#221f1a;--sub:#5d574c;--dim:#6f6758;
+   --gold:#aa4910;--cyan:#256b85;--rose:#b23a5e;--green:#3c6e52;--violet:#5b4b9e;--orange:#a5521b;
+   --link:#2b6cb0;--win:#fffdf8;--win-ink:#221f1a;
+   --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif;
+   --mono:Consolas,"Courier New","SFMono-Regular",monospace;
+   color-scheme:light;
+   industrial（工业琥珀）:
+   --bg:#0c1117;--bg2:#111821;--panel:#151d29;--panel2:#1a2432;--line:#273446;--line2:#33445c;--deep:#090e14;
+   --ink:#e9eef6;--sub:#a7b5c8;--dim:#7f90a6;
+   --gold:#f2a03d;--cyan:#54c8e8;--rose:#f472b6;--green:#6fd08c;--violet:#a78bfa;--orange:#ff9d5c;
+   --link:#8fe3ff;--win:#eef2f7;--win-ink:#0c1117;
+   --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif;
+   --mono:Consolas,"Courier New","SFMono-Regular",monospace;
+   color-scheme:dark;
+*/
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 480px at 82% -8%,color-mix(in srgb,var(--cyan) 14%,transparent),transparent 60%),
+  radial-gradient(760px 460px at 8% 12%,color-mix(in srgb,var(--rose) 12%,transparent),transparent 62%),
+  radial-gradient(700px 500px at 50% 106%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg))}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:linear-gradient(color-mix(in srgb,var(--cyan) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--cyan) 5%,transparent) 1px,transparent 1px);background-size:32px 32px}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+code{font-family:var(--mono);font-size:.9em;background:color-mix(in srgb,var(--panel2) 70%,transparent);padding:1px 5px;border-radius:4px}
+::selection{background:var(--gold);color:var(--bg)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:-80px;z-index:95;background:var(--panel2);color:var(--ink);border:1px solid var(--cyan);border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip:focus{top:12px}
 
-  .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none}
-  .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--amber))}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--rose),var(--cyan));z-index:80}
+.topbar{position:fixed;top:3px;left:0;right:0;height:54px;display:flex;align-items:center;gap:14px;padding:0 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:70}
+.brand{font-weight:800;letter-spacing:.05em;font-size:14px;color:var(--gold);white-space:nowrap;font-family:var(--mono)}
+.brand i{font-style:normal;color:var(--ink);font-family:var(--sans);font-weight:600;letter-spacing:0}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--sub);text-decoration:none;font-size:13px;padding:7px 10px;border-radius:6px;white-space:nowrap;transition:background-color .15s,color .15s}
+.nav a:hover{background:var(--panel2);color:var(--ink)}
+@media(max-width:560px){.topbar{padding:0 14px;gap:10px}.brand i{display:none}}
 
-  .topbar{position:sticky;top:0;z-index:50;background:rgba(12,17,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-  .topbar-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:9px 20px;overflow-x:auto;scrollbar-width:none}
-  .topbar-inner::-webkit-scrollbar{display:none}
-  .brand{flex:none;font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;color:var(--amber);text-decoration:none;white-space:nowrap}
-  .brand:hover{color:#ffd08a}
-  .topbar nav{display:flex;gap:3px;margin-left:auto}
-  .topbar nav a{flex:none;white-space:nowrap;font-size:.83rem;color:var(--ink-soft);text-decoration:none;padding:4px 10px;border-radius:999px}
-  .topbar nav a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.hero{position:relative;padding:120px 22px 40px;max-width:1180px;margin:0 auto}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase}
+.kicker b{color:var(--gold);font-weight:700}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.16;margin:14px 0 12px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 24px color-mix(in srgb,var(--gold) 35%,transparent)}
+.lede{color:var(--sub);font-size:clamp(15px,1.55vw,18px);max-width:780px;margin:0}
+.lede strong{color:var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:center;margin-top:6px}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:24px}}
 
-  .hero{position:relative;overflow:hidden;background:radial-gradient(900px 360px at 12% -10%,rgba(242,160,61,.22),transparent 60%),radial-gradient(800px 360px at 88% 0%,rgba(84,200,232,.16),transparent 60%),#0a0f15;border-bottom:1px solid var(--line)}
-  .hero-inner{max-width:1120px;margin:0 auto;padding:46px 20px 32px}
-  .kicker{font-family:var(--mono);font-size:.76rem;letter-spacing:.24em;color:var(--amber);margin:0 0 14px;text-transform:uppercase}
-  .hero h1{font-size:clamp(1.75rem,4.6vw,3rem);line-height:1.22;margin:0 0 14px;letter-spacing:-.01em;color:#f4f7fb}
-  .hero h1 .hl{color:var(--amber)}
-  .hero .sub{margin:0;max-width:70ch;color:#b7c4d5;font-size:1.02rem}
-  .ascii{
-    font-family:var(--mono);font-size:clamp(.42rem,1.28vw,.78rem);line-height:1.34;
-    color:#5d7188;margin:26px 0 0;padding:14px 16px;background:rgba(8,12,18,.66);
-    border:1px solid var(--line-soft);border-radius:12px;overflow-x:auto;white-space:pre;letter-spacing:.01em;
-  }
-  .ascii .b{color:#f2a03d;font-weight:700}
-  .ascii .c{color:#54c8e8}
-  .ascii .s{color:#f07a5a;font-weight:700}
-  .ascii .g{color:#6fd08c;font-weight:700}
-  .ascii .w{color:#d7e3f2}
-  .ascii .d{color:#41556d}
-  .stats{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:22px}
-  @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
-  .stat{background:rgba(18,26,37,.8);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-  .stat b{display:block;font-family:var(--mono);font-size:1.26rem;color:var(--amber);line-height:1.25}
-  .stat span{font-size:.82rem;color:var(--ink-soft);line-height:1.55;display:block}
-  .hazard{height:8px;background:repeating-linear-gradient(-45deg,var(--amber) 0 12px,#0c1117 12px 24px);opacity:.75}
+.dq{background:var(--win);color:var(--win-ink);border:4px solid var(--win-ink);border-radius:8px;box-shadow:0 0 0 3px var(--win),0 0 0 6px var(--win-ink),10px 10px 0 rgba(0,0,0,.4);padding:6px;position:relative}
+.dq-inner{border:2px solid var(--win-ink);border-radius:3px;padding:16px 16px 10px}
+.dq-title{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--win-ink);margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.cmd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+@media(max-width:560px){.cmd{grid-template-columns:1fr}}
+.cmd a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--win-ink);font-weight:700;font-size:15px;padding:7px 8px;border-radius:4px;transition:background-color .12s,color .12s}
+.cmd a::before{content:"\25B6";font-size:9px;color:color-mix(in srgb,var(--gold) 55%,var(--win-ink));transition:transform .12s,color .12s}
+.cmd a:hover{background:var(--win-ink);color:var(--win)}
+.cmd a:hover::before{color:var(--gold);transform:translateX(2px)}
+.cmd small{font-weight:500;color:color-mix(in srgb,var(--win-ink) 78%,var(--win));margin-left:auto;font-size:11.5px;font-family:var(--mono)}
+.cmd a:hover small{color:var(--win)}
+.cursor{text-align:center;color:var(--win-ink);font-size:11px;margin-top:8px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 
-  main{max-width:1120px;margin:0 auto;padding:8px 20px 90px}
-  section{scroll-margin-top:64px;margin:56px 0 0}
-  h2{font-size:clamp(1.28rem,2.6vw,1.7rem);margin:0 0 8px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;line-height:1.35}
-  h2 .num{font-family:var(--mono);font-size:.76rem;color:var(--amber);border:1px solid rgba(242,160,61,.5);border-radius:999px;padding:1px 10px;letter-spacing:.08em;background:var(--amber-soft)}
-  h3{font-size:1.06rem;margin:26px 0 8px}
-  .lead{color:var(--ink-soft);margin:0 0 18px;max-width:82ch}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
-  .card + .card{margin-top:14px}
-  .answer{border-left:5px solid var(--amber);background:linear-gradient(180deg,#1a2029,#151d29)}
-  .answer p{margin:.55em 0}
-  .answer strong{color:#ffd08a}
-  .answer ul{margin:.4em 0 .2em;padding-left:1.25em}
-  .answer li{margin:.4em 0;color:var(--ink-soft)}
-  .answer li strong{color:#ffd08a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.stat{background:linear-gradient(180deg,var(--panel2),var(--bg2));border:1px solid var(--line);border-top:3px solid var(--c,var(--gold));border-radius:10px;padding:14px 14px 12px}
+.stat b{display:block;font-size:clamp(19px,2.4vw,26px);color:var(--ink);font-family:var(--mono);letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--dim);display:block;margin-top:3px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
 
-  .grid{display:grid;gap:14px}
-  @media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}}
-  @media(min-width:920px){.grid.three{grid-template-columns:repeat(3,1fr)}}
-  .tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px 18px;box-shadow:var(--shadow)}
-  .tile h4{margin:0 0 8px;font-size:1rem;line-height:1.5}
-  .tile p{margin:0;color:var(--ink-soft);font-size:.93rem}
-  .tile ul{margin:8px 0 0;padding-left:1.15em;color:var(--ink-soft);font-size:.92rem}
-  .tile li{margin:.25em 0}
-  .tile .rep{display:block;margin-top:10px;font-family:var(--mono);font-size:.78rem;color:var(--dim);line-height:1.6}
-  .tile.top-amber{border-top:3px solid var(--amber)}
-  .tile.top-cyan{border-top:3px solid var(--cyan)}
-  .tile.top-violet{border-top:3px solid var(--violet)}
-  .tile.top-green{border-top:3px solid var(--green)}
-  .tile.top-pink{border-top:3px solid var(--pink)}
-  .tile.top-gray{border-top:3px solid #8b9cb2}
-  .tile .k{color:#ffd08a;font-weight:600}
+.px{height:12px;margin:34px 0 0;border:0;background:repeating-linear-gradient(90deg,var(--gold) 0 12px,var(--panel2) 12px 24px,var(--rose) 24px 36px,var(--panel2) 36px 48px,var(--cyan) 48px 60px,var(--panel2) 60px 72px);opacity:.85}
 
-  .tag{display:inline-block;font-family:var(--mono);font-size:.68rem;padding:2px 8px;border-radius:999px;letter-spacing:.05em;border:1px solid;margin-bottom:8px;line-height:1.6}
-  .tag.amber{background:var(--amber-soft);color:#ffc06a;border-color:rgba(242,160,61,.4)}
-  .tag.cyan{background:var(--cyan-soft);color:#8adcf2;border-color:rgba(84,200,232,.4)}
-  .tag.violet{background:var(--violet-soft);color:#c4b0ff;border-color:rgba(167,139,250,.4)}
-  .tag.green{background:var(--green-soft);color:#9ce4b0;border-color:rgba(111,208,140,.4)}
-  .tag.pink{background:var(--pink-soft);color:#ff9ccb;border-color:rgba(244,114,182,.4)}
-  .tag.gray{background:rgba(140,160,184,.12);color:#b8c5d6;border-color:rgba(140,160,184,.4)}
+.sec{max-width:1180px;margin:0 auto;padding:60px 22px 8px}
+.sec-head{display:flex;align-items:flex-end;gap:14px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:24px;flex-wrap:wrap}
+.num{font-family:var(--mono);font-size:12px;letter-spacing:.1em;background:var(--gold);color:var(--bg);padding:4px 9px;border-radius:4px;font-weight:800;white-space:nowrap}
+.sec-head h2{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.25}
+.sec-head .sub{color:var(--dim);font-size:13px;margin-left:auto;font-family:var(--mono)}
+.lead{color:var(--sub);font-size:15.5px;margin:-8px 0 22px;max-width:900px}
+.lead strong{color:var(--ink)}
 
-  .callout{margin:18px 0 0;background:var(--panel-2);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:12px;padding:15px 18px}
-  .callout.amber{border-left-color:var(--amber)}
-  .callout.violet{border-left-color:var(--violet)}
-  .callout.green{border-left-color:var(--green)}
-  .callout h4{margin:0 0 6px;font-size:.95rem;color:var(--ink)}
-  .callout p{margin:.35em 0;font-size:.92rem;color:var(--ink-soft)}
-  .callout ul{margin:.4em 0;padding-left:1.2em;font-size:.92rem;color:var(--ink-soft)}
-  .callout li{margin:.3em 0}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 8px;font-size:17.5px}
+.card p{margin:0;color:var(--sub);font-size:14.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
 
-  .flow{list-style:none;margin:16px 0 6px;padding:0;display:grid;gap:20px;grid-template-columns:1fr}
-  @media(min-width:880px){.flow{grid-template-columns:repeat(5,1fr);gap:22px}}
-  .flow li{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px 12px;box-shadow:var(--shadow)}
-  .flow li::before{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--dim);font-family:var(--mono);font-size:1rem;line-height:1}
-  @media(max-width:879px){.flow li::before{content:"↓";right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%)}}
-  .flow li:last-child::before{display:none}
-  .flow .step{font-family:var(--mono);font-size:.68rem;color:var(--amber);letter-spacing:.1em;display:block}
-  .flow b{display:block;font-size:1.02rem;margin:2px 0 3px}
-  .flow .txt{display:block;font-size:.83rem;color:var(--ink-soft);line-height:1.6}
-  .loopback{margin:16px 0 0;font-size:.9rem;color:var(--ink-soft);background:var(--panel-2);border:1px dashed var(--line);border-radius:10px;padding:9px 14px}
-  .loopback b{color:#ffd08a}
+.callout{border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 10%,var(--panel)),color-mix(in srgb,var(--gold) 4%,var(--bg)));border-left:4px solid var(--gold);border-radius:10px;padding:16px 18px;color:color-mix(in srgb,var(--gold) 22%,var(--ink));font-size:14.5px}
+.callout b{color:var(--gold)}
+.callout.warn{border-color:color-mix(in srgb,var(--rose) 40%,var(--line));border-left-color:var(--rose);background:linear-gradient(180deg,color-mix(in srgb,var(--rose) 11%,var(--panel)),color-mix(in srgb,var(--rose) 4%,var(--bg)));color:color-mix(in srgb,var(--rose) 22%,var(--ink))}
+.callout.warn b{color:var(--rose)}
+.callout.info{border-color:color-mix(in srgb,var(--cyan) 40%,var(--line));border-left-color:var(--cyan);background:linear-gradient(180deg,color-mix(in srgb,var(--cyan) 10%,var(--panel)),color-mix(in srgb,var(--cyan) 4%,var(--bg)));color:color-mix(in srgb,var(--cyan) 22%,var(--ink))}
+.callout.info b{color:var(--cyan)}
+.callout + .callout{margin-top:12px}
 
-  .phase{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;color:var(--dim);margin:32px 0 12px;display:flex;align-items:center;gap:10px;text-transform:uppercase}
-  .phase::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-  .phase:first-of-type{margin-top:16px}
-  .timeline{position:relative;margin:0;padding:0 0 0 26px;list-style:none}
-  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--amber),var(--cyan) 48%,var(--green) 72%,var(--pink))}
-  .timeline li{position:relative;margin:0 0 18px}
-  .timeline li::before{content:"";position:absolute;left:-24px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan)}
-  .timeline li.amber::before{border-color:var(--amber)}
-  .timeline li.violet::before{border-color:var(--violet)}
-  .timeline li.green::before{border-color:var(--green)}
-  .timeline li.pink::before{border-color:var(--pink)}
-  .timeline .yr{font-family:var(--mono);font-size:.8rem;color:var(--cyan);letter-spacing:.04em;display:block}
-  .timeline li.amber .yr{color:var(--amber)}
-  .timeline li.violet .yr{color:#c4b0ff}
-  .timeline li.green .yr{color:#8fe0a6}
-  .timeline li.pink .yr{color:#ff9ccb}
-  .timeline h4{margin:2px 0 4px;font-size:1rem;line-height:1.5}
-  .timeline p{margin:0;color:var(--ink-soft);font-size:.93rem}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:900px){.picks{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.picks{grid-template-columns:1fr}}
+.pick{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 15px;position:relative}
+.pick em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--cyan)}
+.pick b{display:block;color:var(--ink);font-size:15.5px;margin:3px 0 4px}
+.pick span{color:var(--sub);font-size:13.5px;display:block}
+.pick a{color:inherit;text-decoration:none}
+.pick a:hover b{color:var(--gold)}
 
-  .special{margin:28px 0 0;background:linear-gradient(180deg,rgba(167,139,250,.10),rgba(21,29,41,.92));border:1px solid rgba(167,139,250,.35);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
-  .special h3{margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.05rem}
-  .special h3 .tag{margin:0}
-  .special p{color:var(--ink-soft);font-size:.93rem;margin:.45em 0}
-  .special ul{margin:.45em 0;padding-left:1.2em;color:var(--ink-soft);font-size:.92rem}
-  .special li{margin:.35em 0}
-  .special .note{font-size:.83rem;color:var(--dim);margin:10px 0 0}
+.tl{position:relative;margin:0;padding:0 0 0 22px;list-style:none}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:10px;width:2px;background:linear-gradient(var(--gold),var(--rose),var(--cyan),var(--violet))}
+.tl li{position:relative;padding:0 0 20px 16px}
+.tl li::before{content:"";position:absolute;left:-19px;top:10px;width:11px;height:11px;background:var(--bg);border:3px solid var(--gold);transform:rotate(45deg)}
+.tl li:nth-child(3n+2)::before{border-color:var(--rose)}
+.tl li:nth-child(3n)::before{border-color:var(--cyan)}
+.tl li:last-child{padding-bottom:4px}
+.tl-year{font-family:var(--mono);color:var(--gold);font-weight:700;font-size:14px;margin-right:8px;font-variant-numeric:tabular-nums}
+.tl h3{display:inline;font-size:17px;margin:0}
+.tl p{margin:4px 0 0;color:var(--sub);font-size:14.5px}
+.eng{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:4px;background:var(--panel2);border:1px solid var(--line2);color:var(--link);margin-left:6px;vertical-align:2px;white-space:nowrap}
 
-  .filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-  .filter button{font:inherit;font-size:.85rem;cursor:pointer;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink-soft);transition:.15s}
-  .filter button:hover{border-color:var(--amber);color:var(--amber)}
-  .filter button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1a1207;font-weight:600}
-  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
-  table{border-collapse:collapse;width:100%;min-width:780px;font-size:.9rem}
-  th,td{padding:10px 13px;border-bottom:1px solid var(--line-soft);vertical-align:top;text-align:left}
-  thead th{background:#1b2636;font-size:.8rem;letter-spacing:.04em;color:#c2d0e2;white-space:nowrap}
-  tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
-  tbody tr:hover{background:rgba(84,200,232,.06)}
-  tbody tr:last-child td{border-bottom:none}
-  td.name{font-weight:600;color:var(--ink);min-width:150px}
-  td.name a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--dim)}
-  td.name a:hover{color:var(--amber);border-bottom-color:var(--amber)}
-  td.when{font-family:var(--mono);font-size:.76rem;color:var(--ink-soft);min-width:158px;line-height:1.75}
-  td.mod{font-size:.83rem;color:var(--ink-soft);min-width:120px}
-  td.note{color:var(--ink-soft);font-size:.86rem;min-width:240px}
-  .badge{display:inline-block;font-family:var(--mono);font-size:.67rem;padding:1px 7px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.7}
-  .badge.belt{color:#ffc06a;border-color:rgba(242,160,61,.45);background:var(--amber-soft)}
-  .badge.vista{color:#8adcf2;border-color:rgba(84,200,232,.45);background:var(--cyan-soft)}
-  .badge.puzzle{color:#c4b0ff;border-color:rgba(167,139,250,.45);background:var(--violet-soft)}
-  .badge.colony{color:#9ce4b0;border-color:rgba(111,208,140,.45);background:var(--green-soft)}
-  .badge.theme{color:#ff9ccb;border-color:rgba(244,114,182,.45);background:var(--pink-soft)}
-  .badge.mobile{color:#b8c5d6;border-color:rgba(140,160,184,.45);background:rgba(140,160,184,.12)}
-  tr.hidden{display:none}
-  .footnote{font-size:.82rem;color:var(--dim);margin:10px 0 0;line-height:1.75}
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:1020px){.phases{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.phases{grid-template-columns:1fr}}
+.phase{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;border-top:4px solid var(--c)}
+.phase .era{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--c);font-weight:700}
+.phase h3{margin:6px 0 8px;font-size:16.5px;line-height:1.35}
+.phase ul{margin:0;padding-left:17px;color:var(--sub);font-size:13.5px}
+.phase li{margin-bottom:5px}
 
-  .trend{position:relative;padding-top:18px}
-  .trend .no{position:absolute;top:10px;right:14px;font-family:var(--mono);font-size:1.7rem;font-weight:700;color:rgba(255,255,255,.08);line-height:1}
-  .trend h4{padding-right:34px}
-  .trend p + p{margin-top:8px}
+.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.branches{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.branches{grid-template-columns:1fr}}
+.branch{background:linear-gradient(180deg,var(--panel2),var(--bg2));border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column}
+.b-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.b-ico{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;color:var(--bg);background:var(--c);font-size:13px;flex:none}
+.branch h3{margin:0;font-size:17px}
+.branch p{margin:0 0 12px;color:var(--sub);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chip{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2);color:var(--sub);white-space:nowrap}
 
-  .gloss{margin:0;display:grid;gap:0;grid-template-columns:1fr}
-  .gloss dt{font-weight:600;color:#ffd08a;padding:12px 0 2px;border-top:1px solid var(--line-soft)}
-  .gloss dd{margin:0;padding:0 0 12px;color:var(--ink-soft);font-size:.93rem}
-  .gloss dt:first-of-type{border-top:none;padding-top:0}
-  @media(min-width:780px){
-    .gloss{grid-template-columns:230px 1fr}
-    .gloss dt,.gloss dd{border-top:1px solid var(--line-soft);padding:11px 0}
-    .gloss dt:first-of-type,.gloss dt:first-of-type + dd{border-top:none;padding-top:0}
-    .gloss dt{padding-right:18px}
-    .gloss dd{padding-left:4px}
-  }
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.filter{display:flex;flex-wrap:wrap;gap:6px}
+.fbtn{font:inherit;font-size:13px;line-height:1.6;min-height:32px;display:inline-flex;align-items:center;justify-content:center;padding:6px 13px;border-radius:999px;border:1px solid var(--dim);background:var(--panel);color:var(--sub);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.fbtn:hover{border-color:var(--gold);color:var(--ink)}
+.fbtn[aria-pressed="true"]{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
+.search{margin-left:auto}
+.search input{width:230px;max-width:100%;background:var(--bg2);border:1px solid var(--dim);color:var(--ink);border-radius:8px;padding:10px 12px;font:inherit;font-size:13px}
+.search input::placeholder{color:var(--dim);opacity:1}
+.search input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin:0 0 8px;font-variant-numeric:tabular-nums}
+.count b{color:var(--gold)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel) 55%,var(--bg))}
+table{border-collapse:collapse;width:100%;min-width:960px;font-size:14px}
+thead th{position:sticky;top:0;background:var(--panel2);color:var(--gold);text-align:left;font-size:12px;letter-spacing:.08em;padding:11px 12px;border-bottom:2px solid var(--line2);z-index:2;white-space:nowrap}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:color-mix(in srgb,var(--ink) 85%,var(--sub))}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:color-mix(in srgb,var(--panel2) 60%,var(--bg))}
+tbody tr.hidden{display:none}
+.gname{font-weight:700;color:var(--ink);display:block;line-height:1.4}
+.gname a{color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--cyan)}
+.gname a:hover{color:var(--cyan)}
+.gsub{display:block;color:var(--dim);font-size:12px;font-weight:400;margin-top:2px;font-family:var(--mono)}
+.ymeta{font-family:var(--mono);font-size:12.5px;color:color-mix(in srgb,var(--cyan) 70%,var(--ink));font-weight:700;display:block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:11px;font-family:var(--mono);padding:1px 6px;border-radius:4px;background:color-mix(in srgb,var(--violet) 18%,var(--panel));color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));margin-top:4px;white-space:nowrap}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;margin:0 4px 4px 0;white-space:nowrap;border:1px solid color-mix(in srgb,var(--tc,var(--cyan)) 45%,var(--line));color:color-mix(in srgb,var(--tc,var(--cyan)) 78%,var(--ink));background:color-mix(in srgb,var(--tc,var(--cyan)) 14%,var(--panel))}
+.t-gold{--tc:var(--gold)}
+.t-cyan{--tc:var(--cyan)}
+.t-rose{--tc:var(--rose)}
+.t-green{--tc:var(--green)}
+.t-violet{--tc:var(--violet)}
+.t-orange{--tc:var(--orange)}
+.empty{display:none;padding:28px;text-align:center;color:var(--dim);font-size:14px}
+.empty.show{display:block}
+.tnote{color:var(--dim);font-size:12.5px;margin:10px 2px 0}
 
-  footer{margin-top:44px;background:#0a0f15;border-top:1px solid var(--line);padding:34px 20px 40px;scroll-margin-top:64px}
-  .fin{max-width:1120px;margin:0 auto}
-  .fin h2{font-size:1rem;margin:0 0 4px;font-family:var(--mono);letter-spacing:.16em;color:var(--amber);text-transform:uppercase;display:block}
-  .fin .fin-sub{color:var(--dim);font-size:.84rem;margin:0 0 20px}
-  .srcgrid{display:grid;gap:22px;grid-template-columns:1fr}
-  @media(min-width:860px){.srcgrid{grid-template-columns:repeat(3,1fr)}}
-  .srcgroup h3{font-size:.9rem;margin:0 0 8px;color:#cfdcec}
-  .srcgroup ul{margin:0;padding:0;list-style:none}
-  .srcgroup li{margin:0 0 8px;font-size:.83rem;line-height:1.6;color:var(--ink-soft);padding-left:12px;position:relative}
-  .srcgroup li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--amber);opacity:.7}
-  .srcgroup a{color:var(--ink-soft)}
-  .srcgroup a:hover{color:var(--amber)}
-  .fin .meta{margin:24px 0 0;padding-top:14px;border-top:1px solid var(--line-soft);color:var(--dim);font-size:.8rem;line-height:1.8}
+.awards{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--panel) 55%,var(--bg))}
+.awards .arow{display:grid;grid-template-columns:170px 1fr 1.3fr;gap:0;border-bottom:1px solid var(--line)}
+.awards .arow:last-child{border-bottom:0}
+.awards .arow > div{padding:10px 14px;font-size:14px}
+.awards .ahead{background:var(--panel2);color:var(--gold);font-family:var(--mono);font-size:12px;letter-spacing:.08em}
+.awards .arow .aprize{color:var(--gold);font-weight:700}
+.awards .arow .awork{color:var(--ink);font-weight:700}
+@media(max-width:720px){.awards .arow{grid-template-columns:1fr}.awards .arow > div{padding:6px 14px}.awards .ahead{display:none}}
 
-  .totop{position:fixed;right:18px;bottom:18px;z-index:55;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(21,29,41,.92);color:var(--ink-soft);font-size:16px;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
-  .totop.on{opacity:1;pointer-events:auto}
-  .totop:hover{color:var(--amber);border-color:var(--amber)}
+.datagrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:860px){.datagrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.datagrid{grid-template-columns:1fr}}
+.dcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 15px}
+.dcard b{display:block;font-family:var(--mono);font-size:19px;color:var(--c,var(--cyan));line-height:1.3;font-variant-numeric:tabular-nums}
+.dcard span{display:block;color:var(--ink);font-size:13.5px;font-weight:700;margin-top:2px}
+.dcard small{display:block;color:var(--dim);font-size:12px;margin-top:4px;line-height:1.55}
 
-  @media(max-width:640px){
-    .hero-inner{padding:34px 16px 26px}
-    main{padding:8px 16px 70px}
-    .card{padding:16px}
-    .topbar-inner{padding:8px 16px}
-    .topbar nav a{padding:4px 8px;font-size:.8rem}
-  }
-  @media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *{transition:none!important;animation:none!important}
-  }
-  @media print{
-    body{background:#fff;color:#111;background-image:none}
-    .progress,.topbar,.totop,.filter,.hazard{display:none!important}
-    .hero{background:#fff;border-bottom:2px solid #111}
-    .hero h1,.hero h1 .hl{color:#111}
-    .hero .sub,.kicker{color:#333}
-    .ascii{background:#fff;color:#333;border-color:#bbb}
-    .ascii .b,.ascii .c,.ascii .s,.ascii .g,.ascii .w{color:#111}
-    .card,.tile,.callout,.tablewrap,.flow li,.stat,.loopback,.special{background:#fff;color:#111;border-color:#bbb;box-shadow:none}
-    .lead,.tile p,.tile ul,.tile li,.timeline p,.callout p,.callout ul,.callout li,.special p,.special ul,.special li,td.note,td.mod,td.when,td.name,.srcgroup li,.answer li{color:#222}
-    .answer strong,.answer li strong,.tile .k,.loopback b,.gloss dt{color:#111}
-    h2 .num{color:#111;border-color:#111;background:none}
-    .timeline li::before{background:#fff}
-    .badge,.tag{color:#111!important;background:#fff!important;border-color:#777!important}
-    th,td{border-color:#ccc}
-    thead th{background:#eee;color:#111}
-    tr.hidden{display:table-row!important}
-    footer{background:#fff;border-top:1px solid #999}
-    .fin h2,.srcgroup h3,.srcgroup a,.gloss dd{color:#111}
-    .srcgroup li::before{background:#555}
-    a{color:#111}
-    .tile,.timeline li,.card{break-inside:avoid}
-  }
+.mis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.mis{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.mis{grid-template-columns:1fr}}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mcard .wrong{font-family:var(--mono);font-size:11.5px;color:var(--rose);font-weight:700;letter-spacing:.04em}
+.mcard .right{font-family:var(--mono);font-size:11.5px;color:var(--green);font-weight:700;letter-spacing:.04em;margin-top:6px}
+.mcard h3{margin:3px 0 8px;font-size:16.5px}
+.mcard p{margin:3px 0 0;color:var(--sub);font-size:13.8px}
+
+.lessons{counter-reset:ls;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.lessons{grid-template-columns:1fr}}
+.lesson{background:linear-gradient(180deg,var(--panel2),var(--bg2));border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;position:relative;padding-left:60px}
+.lesson::before{counter-increment:ls;content:counter(ls,decimal-leading-zero);position:absolute;left:16px;top:17px;font-family:var(--mono);font-weight:800;font-size:19px;color:var(--gold)}
+.lesson h3{margin:0 0 6px;font-size:16.5px}
+.lesson p{margin:0;color:var(--sub);font-size:14px}
+.lesson p b{color:var(--ink)}
+
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;background:color-mix(in srgb,var(--panel) 55%,var(--bg));border:1px solid var(--line);border-radius:12px;padding:6px 22px}
+@media(max-width:760px){.gloss{grid-template-columns:1fr}}
+.gloss dt{font-weight:700;color:var(--gold);margin-top:14px;font-size:15px}
+.gloss dd{margin:2px 0 14px;color:var(--sub);font-size:14px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+
+footer{margin-top:64px;border-top:1px solid var(--line);background:var(--deep)}
+.foot-in{max-width:1180px;margin:0 auto;padding:46px 22px 30px}
+.foot-in h2{font-size:22px;margin:0 0 6px}
+.foot-in .fmeta{color:var(--dim);font-size:13px;margin:0 0 24px}
+.srcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.srcgrid{grid-template-columns:1fr}}
+.srcgroup h3{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--cyan);margin:0 0 10px;font-weight:700}
+.srcgroup ul{list-style:none;margin:0;padding:0}
+.srcgroup li{margin-bottom:7px;font-size:13px;line-height:1.55}
+.srcgroup a{color:color-mix(in srgb,var(--ink) 60%,var(--sub));text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.srcgroup a:hover{color:var(--ink);border-color:var(--cyan)}
+.series{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.series{grid-template-columns:1fr}}
+.series a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;transition:border-color .15s,transform .15s}
+.series a:hover{border-color:var(--gold);transform:translateY(-1px)}
+.series em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--dim)}
+.series b{display:block;color:var(--ink);font-size:15.5px;margin:2px 0}
+.series span{color:var(--sub);font-size:13px}
+.copy{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 20px}
+
+.totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:10px;background:var(--panel2);border:1px solid var(--dim);color:var(--gold);display:grid;place-items:center;text-decoration:none;font-family:var(--mono);font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s,background-color .2s,color .2s;cursor:pointer;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{background:var(--gold);color:var(--bg)}
+@media(pointer:coarse){
+  .fbtn,.nav a,.cmd a,.search input,.totop{min-height:44px}
+  .nav a{display:inline-flex;align-items:center}
+  .totop{min-width:44px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cursor{animation:none}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+@media print{
+  body{background:#fff;color:#111}
+  body::before,body::after{display:none}
+  .progress,.topbar,.totop,.tools,.px,.cursor,.skip{display:none!important}
+  .hero{padding-top:20px}
+  .card,.phase,.branch,.mcard,.lesson,.dcard,.tablewrap,.gloss,.awards,.pick,.stat{background:#fff!important;border-color:#bbb!important;color:#111!important;box-shadow:none!important}
+  .lead,.card p,.phase ul,.branch p,.tl p,.mcard p,.lesson p,.gloss dd,tbody td,.dcard small,small,.pick span{color:#222!important}
+  .gname,.gname a,.pick b,.dcard span,.mcard h3,.lesson h3,tbody td,.lead strong{color:#000!important}
+  .gsub,.tl-year,.num,.stat b,.dim{color:#333!important}
+  .tag,.badge,.eng,.chip,.callout,.callout b,.mcard .wrong,.mcard .right,.phase .era,.dcard b,.awards .arow .aprize,.lesson::before,.gloss dt,.brand,.kicker,.srcgroup h3{color:#111!important}
+  .tag,.badge,.eng,.chip,.callout{background:#fff!important;border-color:#999!important}
+  thead th{color:#000!important;background:#eee!important}
+  footer{background:#fff;border-color:#bbb}
+  .srcgroup a{color:#06c;border-color:#999}
+  tbody tr.hidden{display:table-row!important}
+  .tablewrap{overflow:visible}
+  table{min-width:0}
+  a{color:#111}
+}
 </style>
 </head>
 <body>
-<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="progress" id="progress"></div>
 <header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#top">AUTO / 自动化游戏谱系</a>
-    <nav aria-label="页内导航">
-      <a href="#what">定义</a>
-      <a href="#origin">源流</a>
-      <a href="#timeline">时间线</a>
-      <a href="#xianxia">修仙 2026</a>
-      <a href="#map">分支</a>
-      <a href="#works">作品表</a>
-      <a href="#trends">观察</a>
-      <a href="#design">启示</a>
-      <a href="#sources">来源</a>
-    </nav>
-  </div>
+  <div class="brand">&#9654; AUTO<wbr><i> · 自动化游戏谱系</i></div>
+  <nav class="nav" aria-label="页面导航">
+    <a href="#what">定义</a>
+    <a href="#origin">源流</a>
+    <a href="#timeline">时间线</a>
+    <a href="#xianxia">修仙 2026</a>
+    <a href="#map">分支</a>
+    <a href="#works">作品表</a>
+    <a href="#trends">观察</a>
+    <a href="#design">启示</a>
+    <a href="#glossary">名词</a>
+    <a href="#sources">来源</a>
+  </nav>
 </header>
 
+<main id="main" tabindex="-1">
 <section class="hero" id="top">
-  <div class="hero-inner">
-    <p class="kicker">AUTOMATION GAMES · 1993 — 2026</p>
-    <h1>自动化游戏：<br>从一条传送带，到<span class="hl">一整颗星球</span></h1>
-    <p class="sub">工厂自动化 / 流水线建造品类全景指南 —— 它从哪里来、分成哪几条路、每一支的代表作是什么、截至 2026 年底最新在发生什么，以及如果你想自己做一款，最小闭环该怎么搭。</p>
-    <pre class="ascii" aria-hidden="true">┌──────────┐      ┌────────────────────────┐      ┌──────────┐      ┌──────────┐
-│  <span class="b">MINER</span>   │ <span class="d">───▶</span> │  <span class="c">BELT</span>  <span class="c">▶▶▶▶▶▶▶▶▶▶▶▶</span>  │ <span class="d">───▶</span> │ <span class="s">SMELTER</span>  │ <span class="d">───▶</span> │  <span class="g">CHEST</span>   │
-└──────────┘      └────────────────────────┘      └──────────┘      └──────────┘
-  <span class="w">1.0s/ore</span>          <span class="w">0.16s/step</span>                <span class="w">1.2s/plate</span>          <span class="g">15 + 15</span></pre>
-    <div class="stats">
-      <div class="stat"><b>33 年</b><span>从 1993 年的连锁机械到 2026 年的元素工厂</span></div>
-      <div class="stat"><b>36 部</b><span>代表作一览表，可按 6 条分支筛选</span></div>
-      <div class="stat"><b>3 条</b><span>源流：连锁机械 / 自动化解谜 / 沙盒模组</span></div>
-      <div class="stat"><b>1 个闭环</b><span>采集 → 运输 → 加工 → 储存 → 扩张</span></div>
+  <div class="hero-grid">
+    <div>
+      <p class="kicker"><b>AUTOMATION GAMES</b> · 1993 — 2026 · 资料截至 2026-12-25</p>
+      <h1>自动化游戏：<br>从一条传送带，<span style="white-space:nowrap">到<em>一整颗星球</em></span></h1>
+      <p class="lede">工厂自动化 / 流水线建造品类全景指南 —— 它从哪里来、分成哪几条路、每一支的代表作是什么、截至 2026 年底最新在发生什么，以及如果你想自己做一款，最小闭环该怎么搭。</p>
     </div>
+    <nav class="dq" aria-label="快速导航">
+      <div class="dq-inner">
+        <div class="dq-title"><span>CONTENTS</span><span>2026-12</span></div>
+        <ul class="cmd">
+          <li><a href="#what">先给结论<small>定义</small></a></li>
+          <li><a href="#origin">三条源流<small>Factorio 之前</small></a></li>
+          <li><a href="#timeline">时间线<small>1993—2026</small></a></li>
+          <li><a href="#xianxia">修仙自动化<small>2026 专题</small></a></li>
+          <li><a href="#map">六条分支<small>分类地图</small></a></li>
+          <li><a href="#works">代表作<small>36 部</small></a></li>
+          <li><a href="#trends">五个观察<small>2026 年底</small></a></li>
+          <li><a href="#design">开发者启示<small>mini-factory</small></a></li>
+        </ul>
+        <div class="cursor" aria-hidden="true">&#9660;</div>
+      </div>
+    </nav>
   </div>
-  <div class="hazard" aria-hidden="true"></div>
+  <div class="tablewrap" aria-hidden="true" style="margin-top:22px"><pre style="margin:0;padding:14px 18px;font-family:'Cascadia Mono',Consolas,'Courier New',monospace;font-size:12px;line-height:1.5;color:var(--sub);background:transparent;letter-spacing:0">┌──────────┐      ┌────────────────────────┐      ┌──────────┐      ┌──────────┐
+│  MINER   │ ───▶ │  BELT  <span style="letter-spacing:.1667ch">▶▶▶▶▶▶▶▶▶▶▶▶</span>  │ ───▶ │ SMELTER  │ ───▶ │  CHEST   │
+└──────────┘      └────────────────────────┘      └──────────┘      └──────────┘
+  1.0s/ore          0.16s/step                1.2s/plate          15 + 15</pre></div>
+  <div class="stats">
+    <div class="stat" style="--c:var(--gold)"><b>33 年</b><span style="text-wrap:balance">从 1993 年的连锁机械到 2026 年的元素工厂</span></div>
+    <div class="stat" style="--c:var(--cyan)"><b>36 部</b><span>代表作一览表，可按 6 条分支筛选</span></div>
+    <div class="stat" style="--c:var(--violet)"><b>3 条</b><span>源流：连锁机械 / 自动化解谜 / 沙盒模组</span></div>
+    <div class="stat" style="--c:var(--green)"><b>1 个闭环</b><span>采集 → 运输 → 加工 → 储存 → 扩张</span></div>
+  </div>
 </section>
-
-<main>
-
-<section id="what">
-  <h2><span class="num">01</span>先给结论：什么是「自动化游戏」</h2>
+<hr class="px">
+<section class="sec" id="what">
+  <div class="sec-head"><span class="num">01</span><h2>先给结论：什么是「自动化游戏」</h2><span class="sub">DEFINITION</span></div>
   <p class="lead">日常语境里的「自动化游戏」泛指一切以工厂自动化、流水线建造为核心玩法的游戏；英文社区常叫 factory automation / factory-building games，有时直接叫 automation games。它们共享同一种快感——你只设计一次，系统就自己运转起来。</p>
-  <div class="card answer">
+  <div class="card" style="border-left:4px solid var(--gold)">
     <p><strong>一句话定义：</strong>玩家用采集、运输、加工、储存等设施，搭出一条（或一整个网络）能持续运转的生产线，用尽量少的手动操作把原料变成成品。</p>
-    <p><strong>「历史上第一款」要分三层回答：</strong></p>
-    <ul>
+    <p style="margin-top:10px"><strong>「历史上第一款」要分三层回答：</strong></p>
+    <ul style="margin:10px 0 0;padding-left:20px;color:var(--sub);font-size:14px">
       <li><strong>远祖（1993–1994）：</strong>《The Incredible Machine》（1993，连锁机械装置）与《The Settlers / 工人物语》（1993，资源转化链 + 搬运工）、《Transport Tycoon》（1994，动态运输网络）最早把「装置 / 供应链自己跑起来」做成了核心乐趣。</li>
       <li><strong>直接前辈（2008–2011）：</strong>Zachtronics 的免费 Flash 作品《The Codex of Alchemical Engineering》（2008-12-27）和《SpaceChem》（2011-03-02）铺好了「自动化解谜」一路；Minecraft 的 BuildCraft、IndustrialCraft 模组（2011）铺好了「模组化流水线」一路。</li>
       <li><strong>品类定义者（2012 → 2020）：</strong>Factorio《异星工厂》。2012 年 5 月立项、2016 年 2 月 Steam 抢先体验、2020 年 8 月发布 1.0；媒体评价它「开创了一大全新的游戏类型」「定义了这个品类的祖师爷」。严格说它不是最早的那一个，而是把三条源流汇成大成的集大成者。</li>
     </ul>
   </div>
 
-  <h3>核心循环：五个阶段就能概括</h3>
-  <ol class="flow">
-    <li><span class="step">STEP 01</span><b>采集</b><span class="txt">矿点 → 采矿机 / 钻井；决定整条线的原料上限。</span></li>
-    <li><span class="step">STEP 02</span><b>运输</b><span class="txt">传送带、管道、铁路、机器人或驿站；大多数瓶颈发生在这里。</span></li>
-    <li><span class="step">STEP 03</span><b>加工</b><span class="txt">熔炉、组装机按配方把原料变成中间品与成品。</span></li>
-    <li><span class="step">STEP 04</span><b>储存 / 交付</b><span class="txt">仓库、枢纽、商店或火箭井：系统的「汇」，也是目标的落点。</span></li>
-    <li><span class="step">STEP 05</span><b>扩张与优化</b><span class="txt">用产出造更多设施，读懂瓶颈，拆线重排，再把目标抬高。</span></li>
-  </ol>
-  <p class="loopback">↺ 五步连成一个环：产得越多，能造的东西越多，目标越大。Factorio 社区把它浓缩成一句话——<b>"The factory must grow."</b></p>
+  <h3 style="margin:0 0 12px;font-size:18px">核心循环：五个阶段就能概括</h3>
+  <div class="phases">
+    <div class="phase" style="--c:var(--gold)"><span class="era">STEP 01</span><h3>采集</h3><ul><li>矿点 → 采矿机 / 钻井；决定整条线的原料上限。</li></ul></div>
+    <div class="phase" style="--c:var(--cyan)"><span class="era">STEP 02</span><h3>运输</h3><ul><li>传送带、管道、铁路、机器人或驿站；大多数瓶颈发生在这里。</li></ul></div>
+    <div class="phase" style="--c:var(--violet)"><span class="era">STEP 03</span><h3>加工</h3><ul><li>熔炉、组装机按配方把原料变成中间品与成品。</li></ul></div>
+    <div class="phase" style="--c:var(--green)"><span class="era">STEP 04</span><h3>储存 / 交付</h3><ul><li>仓库、枢纽、商店或火箭井：系统的「汇」，也是目标的落点。</li></ul></div>
+    <div class="phase" style="--c:var(--rose)"><span class="era">STEP 05</span><h3>扩张与优化</h3><ul><li>用产出造更多设施，读懂瓶颈，拆线重排，再把目标抬高。</li></ul></div>
+  </div>
+  <div class="callout" style="margin-top:14px"><p style="margin:0">↺ 五步连成一个环：产得越多，能造的东西越多，目标越大。Factorio 社区把它浓缩成一句话——<b>"The factory must grow."</b></p></div>
 
-  <h3>四根支柱</h3>
-  <div class="grid two">
-    <div class="tile top-amber">
-      <span class="tag amber">支柱 01</span>
-      <h4>自动化：从操作者变成设计者</h4>
+  <h3 style="margin:28px 0 12px;font-size:18px">四根支柱</h3>
+  <div class="grid2">
+    <div class="card" style="border-top:3px solid var(--gold)">
+      <span class="tag t-gold">支柱 01</span>
+      <h3>自动化：从操作者变成设计者</h3>
       <p>玩家的乐趣不在于点得快，而在于布置一次之后，整条线自己把活干完；个人操作被系统产出替代。</p>
     </div>
-    <div class="tile top-cyan">
-      <span class="tag cyan">支柱 02</span>
-      <h4>物流：东西怎么动决定一切</h4>
+    <div class="card" style="border-top:3px solid var(--cyan)">
+      <span class="tag t-cyan">支柱 02</span>
+      <h3>物流：东西怎么动决定一切</h3>
       <p>传送带是品类的视觉符号，但管道、机器人、火车、驿站同样属于物流。绝大多数「优化」都发生在物流层。</p>
     </div>
-    <div class="tile top-violet">
-      <span class="tag violet">支柱 03</span>
-      <h4>配方链：每一层加工都是新依赖</h4>
+    <div class="card" style="border-top:3px solid var(--violet)">
+      <span class="tag t-violet">支柱 03</span>
+      <h3>配方链：每一层加工都是新依赖</h3>
       <p>原料 → 中间品 → 成品。每多一层配方，就多一层配比、选址与上下游依赖，复杂度自然生长。</p>
     </div>
-    <div class="tile top-green">
-      <span class="tag green">支柱 04</span>
-      <h4>规模与瓶颈：从够用到「再快一点」</h4>
+    <div class="card" style="border-top:3px solid var(--green)">
+      <span class="tag t-green">支柱 04</span>
+      <h3>规模与瓶颈：从够用到「再快一点」</h3>
       <p>看懂哪一段最慢、把线拆了重排、再把目标抬高——这是玩家能长期留下来的真正原因。</p>
     </div>
   </div>
 
   <div class="callout">
-    <h4>边界：有「制作」不等于就是自动化游戏</h4>
-    <p>《缺氧》《环世界》《银河破裂者》《Mindustry》这类作品同时属于殖民地模拟、生存或塔防；本页把它们收进来，是因为「搭建并优化自动运转的系统」在其中占了真实分量，但会用分支标签区分主次。反过来，只有合成 / 制作、而没有持续物流与扩产的游戏，本页不当作自动化游戏。</p>
+    <p style="margin:0"><b>边界：有「制作」不等于就是自动化游戏</b></p>
+    <p style="margin:6px 0 0">《缺氧》《环世界》《银河破裂者》《Mindustry》这类作品同时属于殖民地模拟、生存或塔防；本页把它们收进来，是因为「搭建并优化自动运转的系统」在其中占了真实分量，但会用分支标签区分主次。反过来，只有合成 / 制作、而没有持续物流与扩产的游戏，本页不当作自动化游戏。</p>
   </div>
 </section>
 
-<section id="origin">
-  <h2><span class="num">02</span>三条源流：在 Factorio 之前</h2>
+<section class="sec" id="origin">
+  <div class="sec-head"><span class="num">02</span><h2>三条源流：在 Factorio 之前</h2><span class="sub">ORIGINS</span></div>
   <p class="lead">Factorio 官方 Wiki 的「灵感来源」清单里列着 Dwarf Fortress、Transport Tycoon / OpenTTD、Minecraft（尤其 BuildCraft）、Civilization、SpaceChem、Terraria、RimWorld、FTL 等一长串名字。把 2012 年之前的线索梳理一下，大致能归成三条源流。</p>
-  <div class="grid three">
-    <div class="tile top-amber">
-      <span class="tag amber">源流 A · 1993 –</span>
-      <h4>连锁机械与物流模拟</h4>
+  <div class="branches">
+    <div class="branch" style="--c:var(--gold)">
+      <div class="b-top"><span class="b-ico">A</span><h3>连锁机械与物流模拟</h3></div>
+      <p style="margin:0 0 8px"><span class="tag t-gold">源流 A · 1993 –</span></p>
       <p>先有「装置」，再有「工厂」。</p>
-      <ul>
+      <ul style="margin:0 0 12px;padding-left:18px;color:var(--sub);font-size:13.5px">
         <li><strong>The Incredible Machine（1993）：</strong>用滑轮、气球、激光与小动物搭出鲁布·戈德堡式连锁装置，拉一个开关，整台机器自己动起来。</li>
         <li><strong>工人物语 The Settlers（1993）：</strong>原料 → 加工 → 成品的转化链，搬运工在建筑间自动往返，玩家管整条链而不是单个工人。</li>
         <li><strong>Transport Tycoon（1994）：</strong>铁路、公路、航线的动态运输网络，货物与乘客自己找路。</li>
       </ul>
-      <span class="rep">留下的遗产：资源链、运输网络、让系统自动循环。</span>
+      <p style="margin:auto 0 0"><span class="tnote">留下的遗产：资源链、运输网络、让系统自动循环。</span></p>
     </div>
-    <div class="tile top-violet">
-      <span class="tag violet">源流 B · 2008 –</span>
-      <h4>Zachtronics 式自动化解谜</h4>
+    <div class="branch" style="--c:var(--violet)">
+      <div class="b-top"><span class="b-ico">B</span><h3>Zachtronics 式自动化解谜</h3></div>
+      <p style="margin:0 0 8px"><span class="tag t-violet">源流 B · 2008 –</span></p>
       <p>把生产线当作编程题或机关题。</p>
-      <ul>
+      <ul style="margin:0 0 12px;padding-left:18px;color:var(--sub);font-size:13.5px">
         <li><strong>The Codex of Alchemical Engineering（2008-12-27）：</strong>早期免费 Flash 作品，机械臂 + 轨道 + 炼金配方。</li>
         <li><strong>SpaceChem（2011-03-02）：</strong>用轨道指令「编程」分子反应；Steam 现约 95% 好评（约 2,576 篇）。</li>
         <li>此后的 Infinifactory（2015）、Opus Magnum（2017）与 Zachtronics 前成员 2025 年的 Kaizen，延续了「有限空间 + 最优解 + 分享 GIF」的传统。</li>
       </ul>
-      <span class="rep">留下的遗产：构造一台会自己运转的机器的执念，与可晒解法的社区文化。</span>
+      <p style="margin:auto 0 0"><span class="tnote">留下的遗产：构造一台会自己运转的机器的执念，与可晒解法的社区文化。</span></p>
     </div>
-    <div class="tile top-green">
-      <span class="tag green">源流 C · 2011 –</span>
-      <h4>沙盒模组：Minecraft 工业模组</h4>
+    <div class="branch" style="--c:var(--green)">
+      <div class="b-top"><span class="b-ico">C</span><h3>沙盒模组：Minecraft 工业模组</h3></div>
+      <p style="margin:0 0 8px"><span class="tag t-green">源流 C · 2011 –</span></p>
       <p>把沙盒变成可编程的工厂。</p>
-      <ul>
+      <ul style="margin:0 0 12px;padding-left:18px;color:var(--sub);font-size:13.5px">
         <li><strong>BuildCraft（2011，SpaceToad）：</strong>管道、引擎、采石场、自动合成与 MJ 能量网络，被称为 MC 科技模组的开山鼻祖。</li>
         <li><strong>IndustrialCraft：</strong>采矿、发电、加工链成套化，和 BuildCraft 一起形成了最早的「模组化流水线」生态。</li>
         <li>Factorio 主设计师 Kovarex 承认受 IndustrialCraft 与 BuildCraft 启发；社区考据（Alt-F4 #42）还注意到，Minecraft 1.5（2013 年初）的漏斗是早期「机器到机器自动传输」的典型例子，并推测它可能影响了 Factorio 机械臂的设计。</li>
       </ul>
-      <span class="rep">留下的遗产：模块化设施、能量 / 管道网络、玩家自发的自动化文化。</span>
+      <p style="margin:auto 0 0"><span class="tnote">留下的遗产：模块化设施、能量 / 管道网络、玩家自发的自动化文化。</span></p>
     </div>
   </div>
-  <div class="callout amber">
-    <h4>三条线在 Factorio 身上合流</h4>
-    <p>格子化布局来自模组传统，资源链与运输网络来自经营 / 运输模拟，「系统必须自己跑起来」的执念来自自动化解谜。这是一种便于理解的概括，并非 Factorio 官方自述——官方灵感清单本身就是一锅大杂烩。</p>
+  <div class="callout">
+    <p style="margin:0"><b>三条线在 Factorio 身上合流</b></p>
+    <p style="margin:6px 0 0">格子化布局来自模组传统，资源链与运输网络来自经营 / 运输模拟，「系统必须自己跑起来」的执念来自自动化解谜。这是一种便于理解的概括，并非 Factorio 官方自述——官方灵感清单本身就是一锅大杂烩。</p>
   </div>
 </section>
 
-<section id="timeline">
-  <h2><span class="num">03</span>时间线：1993 → 2026</h2>
+<section class="sec" id="timeline">
+  <div class="sec-head"><span class="num">03</span><h2>时间线：1993 → 2026</h2><span class="sub">TIMELINE</span></div>
   <p class="lead">按五个阶段梳理。游戏先列「首次可玩 / 抢先体验」节点；正式版与重要 DLC 在括号中补全。</p>
 
-  <div class="phase">前史 · 1993 – 1994</div>
-  <ul class="timeline">
-    <li class="amber">
-      <span class="yr">1993</span>
-      <h4>The Incredible Machine — 连锁机械解谜</h4>
+  <h3 style="margin:0 0 12px;font-size:18px">前史 · 1993 – 1994</h3>
+  <ol class="tl">
+    <li>
+      <span class="tl-year">1993</span>
+      <h3>The Incredible Machine — 连锁机械解谜</h3>
       <p>Dynamix / Sierra 用滑轮、气球、激光、猫和老鼠搭出会自动运行的鲁布·戈德堡装置。它证明「设计一台会自己工作的机器」本身就足够好玩，是自动化玩法的远祖。</p>
     </li>
-    <li class="amber">
-      <span class="yr">1993</span>
-      <h4>工人物语 The Settlers — 资源转化链</h4>
+    <li>
+      <span class="tl-year">1993</span>
+      <h3>工人物语 The Settlers — 资源转化链</h3>
       <p>Blue Byte 把采集、加工与搬运工往返串成链条，供应链思维第一次以经营模拟的形式出现。</p>
     </li>
-    <li class="amber">
-      <span class="yr">1994</span>
-      <h4>Transport Tycoon — 动态运输网络</h4>
+    <li>
+      <span class="tl-year">1994</span>
+      <h3>Transport Tycoon — 动态运输网络</h3>
       <p>Chris Sawyer 的运输帝国：列车、卡车、轮船、飞机自主运行，货物随供需流动。今天仍是 Factorio 官方灵感来源之一。</p>
     </li>
-  </ul>
+  </ol>
 
-  <div class="phase">两路铺垫 · 2008 – 2011</div>
-  <ul class="timeline">
-    <li class="violet">
-      <span class="yr">2008-12-27</span>
-      <h4>The Codex of Alchemical Engineering — Zachtronics 的起点</h4>
+  <h3 style="margin:26px 0 12px;font-size:18px">两路铺垫 · 2008 – 2011</h3>
+  <ol class="tl">
+    <li>
+      <span class="tl-year">2008-12-27</span>
+      <h3>The Codex of Alchemical Engineering — Zachtronics 的起点</h3>
       <p>早期免费 Flash 作品：机械臂、轨道与炼金配方，后来的 SpaceChem 雏形就长在这套思路里。</p>
     </li>
-    <li class="violet">
-      <span class="yr">2011-03-02</span>
-      <h4>SpaceChem — 把「自动化」写进解谜类型</h4>
+    <li>
+      <span class="tl-year">2011-03-02</span>
+      <h3>SpaceChem — 把「自动化」写进解谜类型</h3>
       <p>「以自动化和化学键为核心」的解谜登陆 Steam（现约 95% 好评、2,576 篇评测）：玩家用轨道上的指令让分子自己完成反应。</p>
     </li>
-    <li class="green">
-      <span class="yr">2011</span>
-      <h4>BuildCraft 与 IndustrialCraft — Minecraft 变成工业沙盒</h4>
+    <li>
+      <span class="tl-year">2011</span>
+      <h3>BuildCraft 与 IndustrialCraft — Minecraft 变成工业沙盒</h3>
       <p>管道、引擎、采石场、自动合成、发电与加工线，Minecraft 模组生态第一次给出了成套的流水线积木；Factorio 主设计师 Kovarex 承认受其启发。</p>
     </li>
-  </ul>
+  </ol>
 
-  <div class="phase">品类定型 · 2012 – 2020</div>
-  <ul class="timeline">
+  <h3 style="margin:26px 0 12px;font-size:18px">品类定型 · 2012 – 2020</h3>
+  <ol class="tl">
     <li>
-      <span class="yr">2012-05 → 2013</span>
-      <h4>Factorio 立项、众筹与青睐之光</h4>
+      <span class="tl-year">2012-05 → 2013</span>
+      <h3>Factorio 立项、众筹与青睐之光</h3>
       <p>Wube Software（捷克）开始开发，2012 年中首次公开；2013-01-31 至 03-03 的 Indiegogo 众筹目标 €17,000、实得 €21,626；2013-02-05 进入 Steam 青睐之光。</p>
     </li>
     <li>
-      <span class="yr">2016-02-25</span>
-      <h4>Factorio 抢先体验上线 Steam</h4>
+      <span class="tl-year">2016-02-25</span>
+      <h3>Factorio 抢先体验上线 Steam</h3>
       <p>机械臂、传送带、主总线、蓝图与「再来一条产线」的循环迅速成为品类模板；此后数年一直在抢先体验中打磨。</p>
     </li>
     <li>
-      <span class="yr">2017-05-05</span>
-      <h4>Mindustry 首次发布 — 工厂 × 塔防</h4>
+      <span class="tl-year">2017-05-05</span>
+      <h3>Mindustry 首次发布 — 工厂 × 塔防</h3>
       <p>Anuken 的工厂 + 塔防 + RTS 混合体；2019-09-26 上 Steam，后以 GPLv3 开源，PC 与移动端跨平台联机。</p>
     </li>
     <li>
-      <span class="yr">2019-03-19</span>
-      <h4>Satisfactory 抢先体验 — 工厂进入第一人称 3D</h4>
+      <span class="tl-year">2019-03-19</span>
+      <h3>Satisfactory 抢先体验 — 工厂进入第一人称 3D</h3>
       <p>Coffee Stain Studios 把工厂搬进 3D 开放世界；2020-06-08 登陆 Steam 抢先体验，探索、建造与载具成为核心体验。</p>
     </li>
     <li>
-      <span class="yr">2020-06-07</span>
-      <h4>shapez 异形工厂 — 极简主义路线</h4>
+      <span class="tl-year">2020-06-07</span>
+      <h3>shapez 异形工厂 — 极简主义路线</h3>
       <p>tobspr Games 用几何图形切割、旋转、堆叠与上色做纯自动化：没有敌人、没有时限，只有产线与最优布局；¥35。</p>
     </li>
     <li>
-      <span class="yr">2020-08-14</span>
-      <h4>Factorio 1.0 正式版</h4>
+      <span class="tl-year">2020-08-14</span>
+      <h3>Factorio 1.0 正式版</h3>
       <p>原定 2020-09-26，为避开《赛博朋克 2077》提前发售。此时距立项已 8 年；Metacritic 90 分，Steam 好评如潮。</p>
     </li>
-  </ul>
+  </ol>
 
-  <div class="phase">破圈与爆发 · 2021 – 2024</div>
-  <ul class="timeline">
-    <li class="green">
-      <span class="yr">2021-01-21</span>
-      <h4>戴森球计划抢先体验 — 跨行星工厂</h4>
+  <h3 style="margin:26px 0 12px;font-size:18px">破圈与爆发 · 2021 – 2024</h3>
+  <ol class="tl">
+    <li>
+      <span class="tl-year">2021-01-21</span>
+      <h3>戴森球计划抢先体验 — 跨行星工厂</h3>
       <p>柚子猫 Youthcat Studio 的 3D 星际工厂：跨行星物流 + 戴森球巨构；EA 四天卖出 20 万份，后来销量突破 250 万。</p>
     </li>
-    <li class="green">
-      <span class="yr">2021-10-14</span>
-      <h4>The Riftbreaker 银河破裂者 — 基地 + 动作</h4>
+    <li>
+      <span class="tl-year">2021-10-14</span>
+      <h3>The Riftbreaker 银河破裂者 — 基地 + 动作</h3>
       <p>EXOR Studios 把基地自动化、塔防与割草式动作战斗揉在一起，说明「自动化」可以和动作游戏兼容。</p>
     </li>
-    <li class="green">
-      <span class="yr">2022 – 2023</span>
-      <h4>第二梯队成型</h4>
+    <li>
+      <span class="tl-year">2022 – 2023</span>
+      <h3>第二梯队成型</h3>
       <p>Captain of Industry（2022 EA，荒岛重工业 + 居民经营）、Desynced（2023-08-15 EA，机器人集群 + 可视化编程）、造天行动（2023-11 EA，无人机改造星球）从不同方向分叉。</p>
     </li>
-    <li class="green">
-      <span class="yr">2024-08-15</span>
-      <h4>shapez 2 抢先体验 — 多层立体极简工厂</h4>
+    <li>
+      <span class="tl-year">2024-08-15</span>
+      <h3>shapez 2 抢先体验 — 多层立体极简工厂</h3>
       <p>系列从 2D 平面升级到可多层搭建的 3D 空间工厂；EA 期间售出约 70 万份。</p>
     </li>
-    <li class="green">
-      <span class="yr">2024-09-10</span>
-      <h4>Satisfactory 1.0</h4>
+    <li>
+      <span class="tl-year">2024-09-10</span>
+      <h3>Satisfactory 1.0</h3>
       <p>结束抢先体验，Metacritic 91 分；第一人称 3D 工厂成为与 Factorio 并列的头部作品。</p>
     </li>
-    <li class="green">
-      <span class="yr">2024-10-21</span>
-      <h4>Factorio 2.0 +《太空时代》</h4>
+    <li>
+      <span class="tl-year">2024-10-21</span>
+      <h3>Factorio 2.0 +《太空时代》</h3>
       <p>新增星球、质量系统、太空平台与高架铁路；数日内售出约 40 万份、同时在线约 10 万人。</p>
     </li>
-    <li class="green">
-      <span class="yr">2024 年底</span>
-      <h4>Tower Factory 进入抢先体验</h4>
+    <li>
+      <span class="tl-year">2024 年底</span>
+      <h3>Tower Factory 进入抢先体验</h3>
       <p>工厂自动化 + 塔防：生产资源是为了造防御塔、抵御敌人波次；小体量团队在这一交叉口试水。</p>
     </li>
-  </ul>
+  </ol>
 
-  <div class="phase">多元与「后传送带」实验 · 2025 – 2026</div>
-  <ul class="timeline">
-    <li class="pink">
-      <span class="yr">2025-07-14</span>
-      <h4>Kaizen: A Factory Story 发售</h4>
+  <h3 style="margin:26px 0 12px;font-size:18px">多元与「后传送带」实验 · 2025 – 2026</h3>
+  <ol class="tl">
+    <li>
+      <span class="tl-year">2025-07-14</span>
+      <h3>Kaizen: A Factory Story 发售</h3>
       <p>Zachtronics 前成员组成的 Coincidence 推出 1980 年代日本工厂物语：从计算器到街机机柜，可导出 GIF；随 Steam「自动化游戏节」发售。</p>
     </li>
-    <li class="pink">
-      <span class="yr">2025-11-04</span>
-      <h4>Satisfactory 登陆 PS5 / Xbox Series X|S</h4>
+    <li>
+      <span class="tl-year">2025-11-04</span>
+      <h3>Satisfactory 登陆 PS5 / Xbox Series X|S</h3>
       <p>3D 工厂进入主机平台；2026-02 公布 1.2 路线图，1.2 更新于 2026-06 上线。</p>
     </li>
-    <li class="pink">
-      <span class="yr">2025-12-11</span>
-      <h4>炼金工厂抢先体验 — 中世纪炼金自动化</h4>
+    <li>
+      <span class="tl-year">2025-12-11</span>
+      <h3>炼金工厂抢先体验 — 中世纪炼金自动化</h3>
       <p>D5 Copperhead 用传送带 + 管道 + 魔法设备搭产线，支持 4 人合作与创意工坊蓝图。</p>
     </li>
-    <li class="pink">
-      <span class="yr">2026-01-06</span>
-      <h4>StarRupture 星际裂变发售</h4>
+    <li>
+      <span class="tl-year">2026-01-06</span>
+      <h3>StarRupture 星际裂变发售</h3>
       <p>第一人称开放世界基地建设，单人 / 最多 4 人联机。</p>
     </li>
-    <li class="pink">
-      <span class="yr">2026-03-05</span>
-      <h4>Desynced 1.0 — 无传送带路线交卷</h4>
+    <li>
+      <span class="tl-year">2026-03-05</span>
+      <h3>Desynced 1.0 — 无传送带路线交卷</h3>
       <p>Stage Games 的机器人自动化结束近 3 年抢先体验，1.0 同步带来更完整的简体中文；Steam 约 79% 好评（1,764 篇，2026-05）。</p>
     </li>
-    <li class="pink">
-      <span class="yr">2026-04</span>
-      <h4>老作品集体更新</h4>
+    <li>
+      <span class="tl-year">2026-04</span>
+      <h3>老作品集体更新</h3>
       <p>Mindustry v8（04-15）、shapez 2 1.0（04-23，加入制造模式、贸易站、成就与创意工坊）、戴森球计划 V0.10.34 与「黑雾」DLC 第一部分（04，另加日 / 德 / 法语本地化）。</p>
     </li>
-    <li class="pink">
-      <span class="yr">2026-07 → 09</span>
-      <h4>题材与新交互集中出现</h4>
+    <li>
+      <span class="tl-year">2026-07 → 09</span>
+      <h3>题材与新交互集中出现</h3>
       <p>F.E.A.S.T 正式版（07-13，农场 + 自动化）；Steam 编程游戏节（UTC-8 09-10 至 09-14）；Arcaneering: Beyond Automation EA（09-07，魔法工厂 + RPG）；奇迹工厂（09-21，自然语言文字指令指挥自动机）；FluxWerks（09-24 EA，体素可破坏 + 流体 / 热力学模拟）。</p>
     </li>
-    <li class="pink">
-      <span class="yr">2026-10-23</span>
-      <h4>Factorio 2.1 稳定版 — 官方称最后一次大型更新</h4>
+    <li>
+      <span class="tl-year">2026-10-23</span>
+      <h3>Factorio 2.1 稳定版 — 官方称最后一次大型更新</h3>
       <p>不加新星球、敌人或科技树，重点打磨物流、电路与体验：火箭可混装、平台间可转运、Quality 可关闭、电路网络覆盖地雷 / 管道 / 锅炉等。此后转向错误修复、平台兼容与模组支持，团队开始尝试其他原型。</p>
     </li>
-    <li class="pink">
-      <span class="yr">2026-12-17</span>
-      <h4>万物工厂 Fakutori 发售</h4>
+    <li>
+      <span class="tl-year">2026-12-17</span>
+      <h3>万物工厂 Fakutori 发售</h3>
       <p>法国独立开发者 Antoine Latour（Mythwright 发行）从土、水、火、气四种元素出发，合成 100+ 种元素；无生存压力，¥54 首发 8 折，支持中文。</p>
     </li>
-    <li class="pink">
-      <span class="yr">2026 全年</span>
-      <h4>修仙自动化扎堆出现</h4>
+    <li>
+      <span class="tl-year">2026 全年</span>
+      <h3>修仙自动化扎堆出现</h3>
       <p>《我在修仙界开工厂》《修仙流水线》《修仙工业》《无凡仙域》等一批修仙题材作品出现，详见下方小专题。</p>
     </li>
-  </ul>
+  </ol>
 
-  <aside class="special" id="xianxia">
-    <h3><span class="tag violet">2026 小专题</span>修仙自动化为什么突然扎堆？</h3>
+  <aside class="card" id="xianxia" style="margin-top:30px;border-left:4px solid var(--violet)">
+    <h3><span class="tag t-violet">2026 小专题</span>修仙自动化为什么突然扎堆？</h3>
     <p>在 TapTap、Steam 与手游渠道上，2026 年出现了至少四到五款把「修仙」和「工厂 / 流水线」拼在一起的作品。它们的共同点是：把灵气当能源、把炼丹炼器当配方链、把弟子或灵兽当自动化工。几个代表：</p>
-    <ul>
+    <ul style="margin:10px 0 0;padding-left:20px;color:var(--sub);font-size:14px">
       <li><strong>无凡仙域（Steam 即将推出，Demo 已开放）：</strong>体素修仙大世界 +「宗门流水线」——从基础能源、输送到原材料、成品制造；收服有特殊制作能力的神或妖当弟子，替你打理关键生产单位。</li>
       <li><strong>我在修仙界开工厂（TapTap，2026-10-16，懒神工作室）：</strong>从徒手挖玄铁矿开始，铺采集阵、建熔炉、通物流；物品里的灵气既当能源又当修为；针对手机取消了传送带，改让灵鹤、灵梭驻进驿站自动送货。</li>
       <li><strong>修仙工业（建木，手游 v0.2）：</strong>纯文字挂机路线——灵田、矿脉、傀儡与离线产出，把工业流水线压成资源数值循环。</li>
       <li><strong>修仙流水线（TapTap，2026-06-03）：</strong>把修仙阵法做成流水线，主打「极限倍增 / 多米诺连锁」的休闲解压玩法。</li>
       <li><strong>同题材还有</strong>《梦幻仙侠传凡人修真》等竖屏经营作品（灵轨 + 16 只灵兽驻场）。</li>
     </ul>
-    <p class="note">本页观察：截至 2026-12，这些作品多为中小体量、手游 / 挂机 / 竖屏向，还没有一款达到《异星工厂》或《戴森球计划》量级的硬核修仙工厂。对独立开发者这仍是一个题材空位——但只换皮不够，至少要在物流方式、配方结构或目标上动一刀。</p>
+    <p class="tnote" style="margin-top:12px;color:var(--dim);font-size:12.5px">本页观察：截至 2026-12，这些作品多为中小体量、手游 / 挂机 / 竖屏向，还没有一款达到《异星工厂》或《戴森球计划》量级的硬核修仙工厂。对独立开发者这仍是一个题材空位——但只换皮不够，至少要在物流方式、配方结构或目标上动一刀。</p>
   </aside>
 </section>
 
-<section id="map">
-  <h2><span class="num">04</span>六条分支：同一种瘾，六种做法</h2>
+<section class="sec" id="map">
+  <div class="sec-head"><span class="num">04</span><h2>六条分支：同一种瘾，六种做法</h2><span class="sub">BRANCHES</span></div>
   <p class="lead">把 36 部代表作按「玩家大部分时间在干什么」分成六支。很多作品是混合体（例如 Mindustry 同时是工厂与塔防），这里只标它的主分支。</p>
-  <div class="grid two">
-    <div class="tile top-amber">
-      <span class="tag amber">分支 01 · 俯视流水线</span>
-      <h4>网格上铺传送带，把布局和配比算到极致</h4>
+  <div class="branches">
+    <div class="branch" style="--c:var(--gold)">
+      <div class="b-top"><span class="b-ico">01</span><h3>网格上铺传送带，把布局和配比算到极致</h3></div>
+      <p style="margin:0 0 8px"><span class="tag t-gold">分支 01 · 俯视流水线</span></p>
       <p>最「正统」的形态：在网格地图上摆采集器、传送带与加工厂，核心问题是吞吐、布局与配比；标志元素是传送带、机械臂、主总线与蓝图。近几年出现「无传送带」变体，用机器人集群或驿站取送货。</p>
-      <span class="rep">Factorio · Mindustry · Desynced · Exovia</span>
+      <div class="chips"><span class="chip">Factorio</span><span class="chip">Mindustry</span><span class="chip">Desynced</span><span class="chip">Exovia</span></div>
     </div>
-    <div class="tile top-cyan">
-      <span class="tag cyan">分支 02 · 3D 立体工厂</span>
-      <h4>把工厂搬进三维空间、第一人称与开放世界</h4>
+    <div class="branch" style="--c:var(--cyan)">
+      <div class="b-top"><span class="b-ico">02</span><h3>把工厂搬进三维空间、第一人称与开放世界</h3></div>
+      <p style="margin:0 0 8px"><span class="tag t-cyan">分支 02 · 3D 立体工厂</span></p>
       <p>空间感、探索与建筑美学成为卖点，代价是铺线效率、镜头与硬件门槛。戴森球计划用第三人称机甲 + 行星尺度巨构走了另一条 3D 路线；星际裂变则把基地建设放进开放世界联机。</p>
-      <span class="rep">Satisfactory · 戴森球计划 · Minecraft 科技模组 · StarRupture 星际裂变</span>
+      <div class="chips"><span class="chip">Satisfactory</span><span class="chip">戴森球计划</span><span class="chip">Minecraft 科技模组</span><span class="chip">StarRupture 星际裂变</span></div>
     </div>
-    <div class="tile top-violet">
-      <span class="tag violet">分支 03 · 自动化解谜</span>
-      <h4>有限预算，构造一台自己能跑起来的机器</h4>
+    <div class="branch" style="--c:var(--violet)">
+      <div class="b-top"><span class="b-ico">03</span><h3>有限预算，构造一台自己能跑起来的机器</h3></div>
+      <p style="margin:0 0 8px"><span class="tag t-violet">分支 03 · 自动化解谜</span></p>
       <p>关卡制、预算有限、最优解评分——把产线当作编程题或机关题。没有敌人和资源焦虑，重点是精巧、紧凑、可分享；GIF / 回放与好友排行榜是社区文化的一部分。</p>
-      <span class="rep">SpaceChem · Opus Magnum · Infinifactory · shapez 系 · Kaizen · 万物工厂 · The Incredible Machine</span>
+      <div class="chips"><span class="chip">SpaceChem</span><span class="chip">Opus Magnum</span><span class="chip">Infinifactory</span><span class="chip">shapez 系</span><span class="chip">Kaizen</span><span class="chip">万物工厂</span><span class="chip">The Incredible Machine</span></div>
     </div>
-    <div class="tile top-green">
-      <span class="tag green">分支 04 · 经营 / 殖民 / 塔防</span>
-      <h4>自动化只是子系统，还得管人、管电、管防御</h4>
+    <div class="branch" style="--c:var(--green)">
+      <div class="b-top"><span class="b-ico">04</span><h3>自动化只是子系统，还得管人、管电、管防御</h3></div>
+      <p style="margin:0 0 8px"><span class="tag t-green">分支 04 · 经营 / 殖民 / 塔防</span></p>
       <p>把工厂思维带进殖民地模拟、基地防御与 RTS：要照顾居民需求、供电供热，或给炮塔供弹、抵御敌潮。生存与经营压力更重，但「系统自己跑」的满足感仍在。</p>
-      <span class="rep">缺氧 · 工业巨头 · 银河破裂者 · Tower Factory · Autonauts · 工人物语</span>
+      <div class="chips"><span class="chip">缺氧</span><span class="chip">工业巨头</span><span class="chip">银河破裂者</span><span class="chip">Tower Factory</span><span class="chip">Autonauts</span><span class="chip">工人物语</span></div>
     </div>
-    <div class="tile top-pink">
-      <span class="tag pink">分支 05 · 题材与新形态</span>
-      <h4>换题材，也在换机制</h4>
+    <div class="branch" style="--c:var(--rose)">
+      <div class="b-top"><span class="b-ico">05</span><h3>换题材，也在换机制</h3></div>
+      <p style="margin:0 0 8px"><span class="tag t-rose">分支 05 · 题材与新形态</span></p>
       <p>炼金、魔法、修仙、元素合成、末世、体素物理——2026 年很多作品同时尝试自然语言指令、体素可破坏世界、流体与热力学模拟、零重力物流。判断是不是「真创新」看物流、配方、目标这三样有没有变。</p>
-      <span class="rep">炼金工厂 · 奇迹工厂 · FluxWerks · 修仙群像 · 炼萃师 · F.E.A.S.T</span>
+      <div class="chips"><span class="chip">炼金工厂</span><span class="chip">奇迹工厂</span><span class="chip">FluxWerks</span><span class="chip">修仙群像</span><span class="chip">炼萃师</span><span class="chip">F.E.A.S.T</span></div>
     </div>
-    <div class="tile top-gray">
-      <span class="tag gray">分支 06 · 移动端 / 轻量</span>
-      <h4>竖屏、短局、去掉传送带</h4>
+    <div class="branch" style="--c:var(--orange)">
+      <div class="b-top"><span class="b-ico">06</span><h3>竖屏、短局、去掉传送带</h3></div>
+      <p style="margin:0 0 8px"><span class="tag t-orange">分支 06 · 移动端 / 轻量</span></p>
       <p>触屏不适合精细铺带，于是常见做法是机器人 / 驿站 / 挂机产出；体量小、口碑天花板较低，但数量增长最快，也是许多题材实验的第一站。</p>
-      <span class="rep">我在修仙界开工厂 · 修仙流水线 · 修仙工业 · Builderment</span>
+      <div class="chips"><span class="chip">我在修仙界开工厂</span><span class="chip">修仙流水线</span><span class="chip">修仙工业</span><span class="chip">Builderment</span></div>
     </div>
   </div>
   <div class="callout">
-    <h4>怎么判断一部作品属于哪一支？</h4>
-    <p>看玩家把大部分时间花在哪：是在算布局与物流（俯视流水线）、在探索与盖楼（3D 立体）、在解固定关卡的题（自动化解谜）、在管生存 / 经营 / 防御（经营·殖民·塔防），还是在换一套主题与规则（题材与新形态）。不少作品同时踩两条线——表格里的分支只是主标签。</p>
+    <p style="margin:0"><b>怎么判断一部作品属于哪一支？</b></p>
+    <p style="margin:6px 0 0">看玩家把大部分时间花在哪：是在算布局与物流（俯视流水线）、在探索与盖楼（3D 立体）、在解固定关卡的题（自动化解谜）、在管生存 / 经营 / 防御（经营·殖民·塔防），还是在换一套主题与规则（题材与新形态）。不少作品同时踩两条线——表格里的分支只是主标签。</p>
   </div>
 </section>
 
-<section id="works">
-  <h2><span class="num">05</span>代表作一览表（36 部）</h2>
+<section class="sec" id="works">
+  <div class="sec-head"><span class="num">05</span><h2>代表作一览表（36 部）</h2><span class="sub">WORKS TABLE</span></div>
   <p class="lead">按「首次可玩 / 发售时间」排列，覆盖 1993–2026。用筛选器可以只看某一条分支。点作品名可前往 Steam 商店页或条目页（部分早期 / 小体量作品暂无链接）。</p>
 
-  <div class="filter" id="filter" role="group" aria-label="按分支筛选">
-    <button type="button" data-cat="all" aria-pressed="true">全部 36</button>
-    <button type="button" data-cat="belt" aria-pressed="false">俯视流水线 4</button>
-    <button type="button" data-cat="vista" aria-pressed="false">3D 立体 4</button>
-    <button type="button" data-cat="puzzle" aria-pressed="false">自动化解谜 9</button>
-    <button type="button" data-cat="colony" aria-pressed="false">经营·殖民·塔防 8</button>
-    <button type="button" data-cat="theme" aria-pressed="false">题材与新形态 7</button>
-    <button type="button" data-cat="mobile" aria-pressed="false">移动端·轻量 4</button>
+    <div class="tools">
+    <div class="filter" role="group" aria-label="按分支筛选">
+      <button type="button" class="fbtn" data-filter="all" aria-pressed="true" aria-controls="worksTable">全部 36</button>
+      <button type="button" class="fbtn" data-filter="belt" aria-pressed="false" aria-controls="worksTable">俯视流水线 4</button>
+      <button type="button" class="fbtn" data-filter="vista" aria-pressed="false" aria-controls="worksTable">3D 立体 4</button>
+      <button type="button" class="fbtn" data-filter="puzzle" aria-pressed="false" aria-controls="worksTable">自动化解谜 9</button>
+      <button type="button" class="fbtn" data-filter="colony" aria-pressed="false" aria-controls="worksTable">经营·殖民·塔防 8</button>
+      <button type="button" class="fbtn" data-filter="theme" aria-pressed="false" aria-controls="worksTable">题材与新形态 7</button>
+      <button type="button" class="fbtn" data-filter="mobile" aria-pressed="false" aria-controls="worksTable">移动端·轻量 4</button>
+    </div>
+    <div class="search"><input id="searchInput" type="search" placeholder="搜索：作品 / 开发 / 年份 / 关键词…" aria-label="搜索代表作"></div>
   </div>
+  <p class="count" role="status" aria-live="polite">当前显示 <b id="count">36</b> / 36 条</p>
 
   <div class="tablewrap" tabindex="0" role="region" aria-label="自动化游戏代表作一览表">
     <table id="worksTable">
+      <caption class="sr-only">自动化游戏代表作一览表（36 部），可按分支筛选或搜索</caption>
       <thead>
         <tr>
-          <th>作品</th>
-          <th>时间节点</th>
-          <th>分支</th>
-          <th>开发 / 发行</th>
-          <th>看点与数据</th>
+          <th scope="col">作品</th>
+          <th scope="col">时间节点</th>
+          <th scope="col">分支</th>
+          <th scope="col">开发 / 发行</th>
+          <th scope="col">看点与数据</th>
         </tr>
       </thead>
       <tbody>
         <tr data-cat="puzzle">
-          <td class="name"><a href="https://en.wikipedia.org/wiki/The_Incredible_Machine" target="_blank" rel="noopener">The Incredible Machine</a></td>
-          <td class="when">1993</td>
-          <td><span class="badge puzzle">自动化解谜</span></td>
-          <td class="mod">Dynamix / Sierra</td>
-          <td class="note">连锁机械装置解谜，鲁布·戈德堡式「会自动跑起来的装置」，自动化玩法的远祖。</td>
+          <td><span class="gname"><a href="https://en.wikipedia.org/wiki/The_Incredible_Machine" target="_blank" rel="noopener">The Incredible Machine</a></span></td>
+          <td><span class="ymeta">1993</span></td>
+          <td><span class="tag t-violet">自动化解谜</span></td>
+          <td>Dynamix / Sierra</td>
+          <td>连锁机械装置解谜，鲁布·戈德堡式「会自动跑起来的装置」，自动化玩法的远祖。</td>
         </tr>
         <tr data-cat="colony">
-          <td class="name">工人物语 The Settlers</td>
-          <td class="when">1993</td>
-          <td><span class="badge colony">经营·殖民·塔防</span></td>
-          <td class="mod">Blue Byte</td>
-          <td class="note">把原料 → 加工 → 成品的资源转化链和搬运工自动往返带进经营模拟。</td>
+          <td><span class="gname">工人物语 The Settlers</span></td>
+          <td><span class="ymeta">1993</span></td>
+          <td><span class="tag t-green">经营·殖民·塔防</span></td>
+          <td>Blue Byte</td>
+          <td>把原料 → 加工 → 成品的资源转化链和搬运工自动往返带进经营模拟。</td>
         </tr>
         <tr data-cat="colony">
-          <td class="name">Transport Tycoon</td>
-          <td class="when">1994</td>
-          <td><span class="badge colony">经营·殖民·塔防</span></td>
-          <td class="mod">Chris Sawyer / MicroProse</td>
-          <td class="note">动态运输网络与经济系统；被 Factorio 官方列为灵感来源之一。</td>
+          <td><span class="gname">Transport Tycoon</span></td>
+          <td><span class="ymeta">1994</span></td>
+          <td><span class="tag t-green">经营·殖民·塔防</span></td>
+          <td>Chris Sawyer / MicroProse</td>
+          <td>动态运输网络与经济系统；被 Factorio 官方列为灵感来源之一。</td>
         </tr>
         <tr data-cat="puzzle">
-          <td class="name">The Codex of Alchemical Engineering</td>
-          <td class="when">2008-12-27</td>
-          <td><span class="badge puzzle">自动化解谜</span></td>
-          <td class="mod">Zachtronics（早期免费 Flash 作品）</td>
-          <td class="note">用机械臂与轨道解炼金题；Zachtronics 自动化解谜线的起点。</td>
+          <td><span class="gname">The Codex of Alchemical Engineering</span></td>
+          <td><span class="ymeta">2008-12-27</span></td>
+          <td><span class="tag t-violet">自动化解谜</span></td>
+          <td>Zachtronics（早期免费 Flash 作品）</td>
+          <td>用机械臂与轨道解炼金题；Zachtronics 自动化解谜线的起点。</td>
         </tr>
         <tr data-cat="puzzle">
-          <td class="name"><a href="https://store.steampowered.com/app/92800/" target="_blank" rel="noopener">SpaceChem 太空化学</a></td>
-          <td class="when">2011-03-02</td>
-          <td><span class="badge puzzle">自动化解谜</span></td>
-          <td class="mod">Zachtronics</td>
-          <td class="note">以自动化与化学键为核心的解谜；Steam 95% 好评（约 2,576 篇）。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/92800/" target="_blank" rel="noopener">SpaceChem 太空化学</a></span></td>
+          <td><span class="ymeta">2011-03-02</span></td>
+          <td><span class="tag t-violet">自动化解谜</span></td>
+          <td>Zachtronics</td>
+          <td>以自动化与化学键为核心的解谜；Steam 95% 好评（约 2,576 篇）。</td>
         </tr>
         <tr data-cat="vista">
-          <td class="name">Minecraft：BuildCraft / IndustrialCraft</td>
-          <td class="when">2011</td>
-          <td><span class="badge vista">3D 立体</span></td>
-          <td class="mod">SpaceToad / IC DevTeam（社区模组）</td>
-          <td class="note">管道、引擎、采石场、自动合成；MC 科技模组开山鼻祖，Factorio 主设计师承认受其启发。</td>
+          <td><span class="gname">Minecraft：BuildCraft / IndustrialCraft</span></td>
+          <td><span class="ymeta">2011</span></td>
+          <td><span class="tag t-cyan">3D 立体</span></td>
+          <td>SpaceToad / IC DevTeam（社区模组）</td>
+          <td>管道、引擎、采石场、自动合成；MC 科技模组开山鼻祖，Factorio 主设计师承认受其启发。</td>
         </tr>
         <tr data-cat="belt">
-          <td class="name"><a href="https://store.steampowered.com/app/427520/" target="_blank" rel="noopener">Factorio 异星工厂</a></td>
-          <td class="when">2012-05 开发<br>2016-02-25 EA<br>2020-08-14 1.0<br>2024-10-21 太空时代<br>2026-10-23 2.1</td>
-          <td><span class="badge belt">俯视流水线</span></td>
-          <td class="mod">Wube Software</td>
-          <td class="note">品类定义者；Metacritic 90 分，Steam 好评如潮；2.1 被官方称为「目前计划中的最后一次大型更新」。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/427520/" target="_blank" rel="noopener">Factorio 异星工厂</a></span></td>
+          <td><span class="ymeta">2012-05 开发<br>2016-02-25 EA<br>2020-08-14 1.0<br>2024-10-21 太空时代<br>2026-10-23 2.1</span></td>
+          <td><span class="tag t-gold">俯视流水线</span></td>
+          <td>Wube Software</td>
+          <td>品类定义者；Metacritic 90 分，Steam 好评如潮；2.1 被官方称为「目前计划中的最后一次大型更新」。</td>
         </tr>
         <tr data-cat="puzzle">
-          <td class="name"><a href="https://store.steampowered.com/app/300570/" target="_blank" rel="noopener">Infinifactory</a></td>
-          <td class="when">2015-06-30</td>
-          <td><span class="badge puzzle">自动化解谜</span></td>
-          <td class="mod">Zachtronics</td>
-          <td class="note">第一人称 3D 装配线解谜：在悬浮平台间拼出能自动焊接、搬运、组装的生产线。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/300570/" target="_blank" rel="noopener">Infinifactory</a></span></td>
+          <td><span class="ymeta">2015-06-30</span></td>
+          <td><span class="tag t-violet">自动化解谜</span></td>
+          <td>Zachtronics</td>
+          <td>第一人称 3D 装配线解谜：在悬浮平台间拼出能自动焊接、搬运、组装的生产线。</td>
         </tr>
         <tr data-cat="puzzle">
-          <td class="name"><a href="https://store.steampowered.com/app/558990/" target="_blank" rel="noopener">Opus Magnum</a></td>
-          <td class="when">2017-12-07<br>2026-03-18 DLC</td>
-          <td><span class="badge puzzle">自动化解谜</span></td>
-          <td class="mod">Zachtronics</td>
-          <td class="note">炼金机械臂编程 + 回路分享，可导出 GIF；2026 年仍在推出 DLC《De Re Metallica》。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/558990/" target="_blank" rel="noopener">Opus Magnum</a></span></td>
+          <td><span class="ymeta">2017-12-07<br>2026-03-18 DLC</span></td>
+          <td><span class="tag t-violet">自动化解谜</span></td>
+          <td>Zachtronics</td>
+          <td>炼金机械臂编程 + 回路分享，可导出 GIF；2026 年仍在推出 DLC《De Re Metallica》。</td>
         </tr>
         <tr data-cat="belt">
-          <td class="name"><a href="https://store.steampowered.com/app/1127400/" target="_blank" rel="noopener">Mindustry 像素工厂</a></td>
-          <td class="when">2017-05-05 首次发布<br>2019-09-26 Steam<br>2026-04-15 v8</td>
-          <td><span class="badge belt">俯视流水线</span></td>
-          <td class="mod">AnukenDev</td>
-          <td class="note">开源（GPLv3）；工厂 + 塔防 + RTS，给炮塔供弹、跨平台联机；Steam 约 2.5 万篇评测、好评如潮，¥37。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/1127400/" target="_blank" rel="noopener">Mindustry 像素工厂</a></span></td>
+          <td><span class="ymeta">2017-05-05 首次发布<br>2019-09-26 Steam<br>2026-04-15 v8</span></td>
+          <td><span class="tag t-gold">俯视流水线</span></td>
+          <td>AnukenDev</td>
+          <td>开源（GPLv3）；工厂 + 塔防 + RTS，给炮塔供弹、跨平台联机；Steam 约 2.5 万篇评测、好评如潮，¥37。</td>
         </tr>
         <tr data-cat="vista">
-          <td class="name"><a href="https://store.steampowered.com/app/526870/" target="_blank" rel="noopener">Satisfactory 幸福工厂</a></td>
-          <td class="when">2019-03-19 EA（Epic）<br>2020-06-08 Steam EA<br>2024-09-10 1.0<br>2025-11-04 主机版<br>2026-06 1.2</td>
-          <td><span class="badge vista">3D 立体</span></td>
-          <td class="mod">Coffee Stain Studios</td>
-          <td class="note">第一人称开放世界 3D 工厂；Metacritic 91 分；最多 4 人合作；1.2 更新于 2026 年 6 月上线。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/526870/" target="_blank" rel="noopener">Satisfactory 幸福工厂</a></span></td>
+          <td><span class="ymeta">2019-03-19 EA（Epic）<br>2020-06-08 Steam EA<br>2024-09-10 1.0<br>2025-11-04 主机版<br>2026-06 1.2</span></td>
+          <td><span class="tag t-cyan">3D 立体</span></td>
+          <td>Coffee Stain Studios</td>
+          <td>第一人称开放世界 3D 工厂；Metacritic 91 分；最多 4 人合作；1.2 更新于 2026 年 6 月上线。</td>
         </tr>
         <tr data-cat="colony">
-          <td class="name"><a href="https://store.steampowered.com/app/457140/" target="_blank" rel="noopener">Oxygen Not Included 缺氧</a></td>
-          <td class="when">2019-07-30</td>
-          <td><span class="badge colony">经营·殖民·塔防</span></td>
-          <td class="mod">Klei Entertainment</td>
-          <td class="note">殖民地生存 + 管道 / 通风 / 自动化逻辑；把工厂思维带进殖民模拟。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/457140/" target="_blank" rel="noopener">Oxygen Not Included 缺氧</a></span></td>
+          <td><span class="ymeta">2019-07-30</span></td>
+          <td><span class="tag t-green">经营·殖民·塔防</span></td>
+          <td>Klei Entertainment</td>
+          <td>殖民地生存 + 管道 / 通风 / 自动化逻辑；把工厂思维带进殖民模拟。</td>
         </tr>
         <tr data-cat="colony">
-          <td class="name"><a href="https://store.steampowered.com/app/979120/" target="_blank" rel="noopener">Autonauts 奥拓星球</a></td>
-          <td class="when">2019</td>
-          <td><span class="badge colony">经营·殖民·塔防</span></td>
-          <td class="mod">Denki</td>
-          <td class="note">给机器人编程、从零建设殖民地，编程自动化的入门向作品。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/979120/" target="_blank" rel="noopener">Autonauts 奥拓星球</a></span></td>
+          <td><span class="ymeta">2019</span></td>
+          <td><span class="tag t-green">经营·殖民·塔防</span></td>
+          <td>Denki</td>
+          <td>给机器人编程、从零建设殖民地，编程自动化的入门向作品。</td>
         </tr>
         <tr data-cat="puzzle">
-          <td class="name"><a href="https://store.steampowered.com/app/1318690/" target="_blank" rel="noopener">shapez 异形工厂</a></td>
-          <td class="when">2020-06-07</td>
-          <td><span class="badge puzzle">自动化解谜</span></td>
-          <td class="mod">tobspr Games</td>
-          <td class="note">极简几何自动化：切割 / 旋转 / 堆叠 / 上色；无敌人、无时限；¥35。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/1318690/" target="_blank" rel="noopener">shapez 异形工厂</a></span></td>
+          <td><span class="ymeta">2020-06-07</span></td>
+          <td><span class="tag t-violet">自动化解谜</span></td>
+          <td>tobspr Games</td>
+          <td>极简几何自动化：切割 / 旋转 / 堆叠 / 上色；无敌人、无时限；¥35。</td>
         </tr>
         <tr data-cat="vista">
-          <td class="name"><a href="https://store.steampowered.com/app/1366540/" target="_blank" rel="noopener">Dyson Sphere Program 戴森球计划</a></td>
-          <td class="when">2021-01-21 EA<br>截至 2026 年初仍 EA</td>
-          <td><span class="badge vista">3D 立体</span></td>
-          <td class="mod">柚子猫 Youthcat Studio / Gamera Game</td>
-          <td class="note">跨行星工厂 + 戴森球巨构；EA 4 天 20 万份，销量 &gt;250 万（2026-03 报道）；Steam 97% 好评（约 7.1 万篇）。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/1366540/" target="_blank" rel="noopener">Dyson Sphere Program 戴森球计划</a></span></td>
+          <td><span class="ymeta">2021-01-21 EA<br>截至 2026 年初仍 EA</span></td>
+          <td><span class="tag t-cyan">3D 立体</span></td>
+          <td>柚子猫 Youthcat Studio / Gamera Game</td>
+          <td>跨行星工厂 + 戴森球巨构；EA 4 天 20 万份，销量 &gt;250 万（2026-03 报道）；Steam 97% 好评（约 7.1 万篇）。</td>
         </tr>
         <tr data-cat="colony">
-          <td class="name"><a href="https://store.steampowered.com/app/780310/" target="_blank" rel="noopener">The Riftbreaker 银河破裂者</a></td>
-          <td class="when">2021-10-14</td>
-          <td><span class="badge colony">经营·殖民·塔防</span></td>
-          <td class="mod">EXOR Studios</td>
-          <td class="note">基地自动化 + 动作战斗 / 塔防融合。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/780310/" target="_blank" rel="noopener">The Riftbreaker 银河破裂者</a></span></td>
+          <td><span class="ymeta">2021-10-14</span></td>
+          <td><span class="tag t-green">经营·殖民·塔防</span></td>
+          <td>EXOR Studios</td>
+          <td>基地自动化 + 动作战斗 / 塔防融合。</td>
         </tr>
         <tr data-cat="colony">
-          <td class="name"><a href="https://store.steampowered.com/app/1594320/" target="_blank" rel="noopener">Captain of Industry 工业巨头</a></td>
-          <td class="when">2022 EA（约 0.8）</td>
-          <td><span class="badge colony">经营·殖民·塔防</span></td>
-          <td class="mod">MaFi Games</td>
-          <td class="note">荒岛重工业 + 居民需求与物流；Steam 89% 特别好评（2026 年初）。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/1594320/" target="_blank" rel="noopener">Captain of Industry 工业巨头</a></span></td>
+          <td><span class="ymeta">2022 EA（约 0.8）</span></td>
+          <td><span class="tag t-green">经营·殖民·塔防</span></td>
+          <td>MaFi Games</td>
+          <td>荒岛重工业 + 居民需求与物流；Steam 89% 特别好评（2026 年初）。</td>
         </tr>
         <tr data-cat="belt">
-          <td class="name"><a href="https://store.steampowered.com/app/1450900/" target="_blank" rel="noopener">Desynced 智械工厂</a></td>
-          <td class="when">2023-08-15 EA<br>2026-03-05 1.0</td>
-          <td><span class="badge belt">俯视流水线</span></td>
-          <td class="mod">Stage Games / Forklift Interactive</td>
-          <td class="note">无传送带：机器人集群 + 可视化逻辑编程；Steam 79% 好评（1,764 篇）、峰值 2,714、关注 4.2 万（2026-05）。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/1450900/" target="_blank" rel="noopener">Desynced 智械工厂</a></span></td>
+          <td><span class="ymeta">2023-08-15 EA<br>2026-03-05 1.0</span></td>
+          <td><span class="tag t-gold">俯视流水线</span></td>
+          <td>Stage Games / Forklift Interactive</td>
+          <td>无传送带：机器人集群 + 可视化逻辑编程；Steam 79% 好评（1,764 篇）、峰值 2,714、关注 4.2 万（2026-05）。</td>
         </tr>
         <tr data-cat="colony">
-          <td class="name">造天行动</td>
-          <td class="when">2023-11 EA</td>
-          <td><span class="badge colony">经营·殖民·塔防</span></td>
-          <td class="mod">—</td>
-          <td class="note">低多边形风，无人机群自动化改造星球 + 风暴事件；90% 特别好评（2026 年初）。</td>
+          <td><span class="gname">造天行动</span></td>
+          <td><span class="ymeta">2023-11 EA</span></td>
+          <td><span class="tag t-green">经营·殖民·塔防</span></td>
+          <td>—</td>
+          <td>低多边形风，无人机群自动化改造星球 + 风暴事件；90% 特别好评（2026 年初）。</td>
         </tr>
         <tr data-cat="puzzle">
-          <td class="name"><a href="https://store.steampowered.com/app/2162800/" target="_blank" rel="noopener">shapez 2</a></td>
-          <td class="when">2024-08-15 EA<br>2026-04-23 1.0</td>
-          <td><span class="badge puzzle">自动化解谜</span></td>
-          <td class="mod">tobspr Games / Gamirror Games</td>
-          <td class="note">多层立体极简工厂；EA 售出 70 万份；1.0 加入制造模式、贸易站、成就、深色模式与创意工坊；Metacritic 80。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/2162800/" target="_blank" rel="noopener">shapez 2</a></span></td>
+          <td><span class="ymeta">2024-08-15 EA<br>2026-04-23 1.0</span></td>
+          <td><span class="tag t-violet">自动化解谜</span></td>
+          <td>tobspr Games / Gamirror Games</td>
+          <td>多层立体极简工厂；EA 售出 70 万份；1.0 加入制造模式、贸易站、成就、深色模式与创意工坊；Metacritic 80。</td>
         </tr>
         <tr data-cat="colony">
-          <td class="name"><a href="https://store.steampowered.com/app/2707490/" target="_blank" rel="noopener">Tower Factory</a></td>
-          <td class="when">2024 年底 EA（约 0.4）</td>
-          <td><span class="badge colony">经营·殖民·塔防</span></td>
-          <td class="mod">—</td>
-          <td class="note">工厂自动化 + 塔防：生产资源造防御塔、抵御敌潮；好评近 90%（2026 年初）。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/2707490/" target="_blank" rel="noopener">Tower Factory</a></span></td>
+          <td><span class="ymeta">2024 年底 EA（约 0.4）</span></td>
+          <td><span class="tag t-green">经营·殖民·塔防</span></td>
+          <td>—</td>
+          <td>工厂自动化 + 塔防：生产资源造防御塔、抵御敌潮；好评近 90%（2026 年初）。</td>
         </tr>
         <tr data-cat="puzzle">
-          <td class="name"><a href="https://store.steampowered.com/app/2275490/" target="_blank" rel="noopener">Kaizen: A Factory Story 改善：工厂物语</a></td>
-          <td class="when">2025-07-14</td>
-          <td><span class="badge puzzle">自动化解谜</span></td>
-          <td class="mod">Coincidence（前 Zachtronics 成员）/ Astra Logical</td>
-          <td class="note">1980 年代日本工厂，从计算器到街机机柜；可导出 GIF，附弹珠纸牌小游戏；随 2025 Steam 自动化游戏节发售。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/2275490/" target="_blank" rel="noopener">Kaizen: A Factory Story 改善：工厂物语</a></span></td>
+          <td><span class="ymeta">2025-07-14</span></td>
+          <td><span class="tag t-violet">自动化解谜</span></td>
+          <td>Coincidence（前 Zachtronics 成员）/ Astra Logical</td>
+          <td>1980 年代日本工厂，从计算器到街机机柜；可导出 GIF，附弹珠纸牌小游戏；随 2025 Steam 自动化游戏节发售。</td>
         </tr>
         <tr data-cat="theme">
-          <td class="name"><a href="https://store.steampowered.com/app/3669570/" target="_blank" rel="noopener">炼金工厂 Alchemy Factory</a></td>
-          <td class="when">2025-12-11 EA<br>2026-09 1.0</td>
-          <td><span class="badge theme">题材与新形态</span></td>
-          <td class="mod">D5 Copperhead / Gamirror Games</td>
-          <td class="note">中世纪炼金：传送带 + 管道 + 魔法，4 人合作与创意工坊蓝图；销量 &gt;20 万、2,000+ 评测 89%（1.0 时），¥58。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/3669570/" target="_blank" rel="noopener">炼金工厂 Alchemy Factory</a></span></td>
+          <td><span class="ymeta">2025-12-11 EA<br>2026-09 1.0</span></td>
+          <td><span class="tag t-rose">题材与新形态</span></td>
+          <td>D5 Copperhead / Gamirror Games</td>
+          <td>中世纪炼金：传送带 + 管道 + 魔法，4 人合作与创意工坊蓝图；销量 &gt;20 万、2,000+ 评测 89%（1.0 时），¥58。</td>
         </tr>
         <tr data-cat="vista">
-          <td class="name"><a href="https://store.steampowered.com/app/1631270/" target="_blank" rel="noopener">StarRupture 星际裂变</a></td>
-          <td class="when">2026-01-06</td>
-          <td><span class="badge vista">3D 立体</span></td>
-          <td class="mod">—</td>
-          <td class="note">第一人称开放世界基地建设，单人 / 最多 4 人联机。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/1631270/" target="_blank" rel="noopener">StarRupture 星际裂变</a></span></td>
+          <td><span class="ymeta">2026-01-06</span></td>
+          <td><span class="tag t-cyan">3D 立体</span></td>
+          <td>—</td>
+          <td>第一人称开放世界基地建设，单人 / 最多 4 人联机。</td>
         </tr>
         <tr data-cat="mobile">
-          <td class="name"><a href="https://www.taptap.cn/app/853983" target="_blank" rel="noopener">修仙流水线</a></td>
-          <td class="when">2026-06-03（TapTap）</td>
-          <td><span class="badge mobile">移动端·轻量</span></td>
-          <td class="mod">—</td>
-          <td class="note">把修仙阵法做成流水线，主打「极限倍增 / 多米诺连锁」的休闲解压玩法。</td>
+          <td><span class="gname"><a href="https://www.taptap.cn/app/853983" target="_blank" rel="noopener">修仙流水线</a></span></td>
+          <td><span class="ymeta">2026-06-03（TapTap）</span></td>
+          <td><span class="tag t-orange">移动端·轻量</span></td>
+          <td>—</td>
+          <td>把修仙阵法做成流水线，主打「极限倍增 / 多米诺连锁」的休闲解压玩法。</td>
         </tr>
         <tr data-cat="theme">
-          <td class="name">F.E.A.S.T</td>
-          <td class="when">2026-07-13 正式版</td>
-          <td><span class="badge theme">题材与新形态</span></td>
-          <td class="mod">Before40</td>
-          <td class="note">耕种 + 传送带做菜取悦神明，农场 × 自动化。</td>
+          <td><span class="gname">F.E.A.S.T</span></td>
+          <td><span class="ymeta">2026-07-13 正式版</span></td>
+          <td><span class="tag t-rose">题材与新形态</span></td>
+          <td>Before40</td>
+          <td>耕种 + 传送带做菜取悦神明，农场 × 自动化。</td>
         </tr>
         <tr data-cat="theme">
-          <td class="name">Arcaneering: Beyond Automation</td>
-          <td class="when">2026-09-07 EA</td>
-          <td><span class="badge theme">题材与新形态</span></td>
-          <td class="mod">—</td>
-          <td class="note">法术驱动的工厂 + RPG 成长，程序生成世界；暂无中文。</td>
+          <td><span class="gname">Arcaneering: Beyond Automation</span></td>
+          <td><span class="ymeta">2026-09-07 EA</span></td>
+          <td><span class="tag t-rose">题材与新形态</span></td>
+          <td>—</td>
+          <td>法术驱动的工厂 + RPG 成长，程序生成世界；暂无中文。</td>
         </tr>
         <tr data-cat="theme">
-          <td class="name"><a href="https://store.steampowered.com/app/2403830/" target="_blank" rel="noopener">奇迹工厂 Brave New Wonders</a></td>
-          <td class="when">2026-09-21（北京时间）</td>
-          <td><span class="badge theme">题材与新形态</span></td>
-          <td class="mod">City From Naught / LoongGate</td>
-          <td class="note">无传送带；用自然语言文字指令指挥自动机；¥72，首发 85 折；首发期好评约 79%（68 篇，样本小）。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/2403830/" target="_blank" rel="noopener">奇迹工厂 Brave New Wonders</a></span></td>
+          <td><span class="ymeta">2026-09-21（北京时间）</span></td>
+          <td><span class="tag t-rose">题材与新形态</span></td>
+          <td>City From Naught / LoongGate</td>
+          <td>无传送带；用自然语言文字指令指挥自动机；¥72，首发 85 折；首发期好评约 79%（68 篇，样本小）。</td>
         </tr>
         <tr data-cat="theme">
-          <td class="name"><a href="https://store.steampowered.com/app/4436200/" target="_blank" rel="noopener">FluxWerks</a></td>
-          <td class="when">2026-09-24 EA</td>
-          <td><span class="badge theme">题材与新形态</span></td>
-          <td class="mod">—</td>
-          <td class="note">完全可破坏的体素世界 + 流体 / 热力学模拟；暂无中文。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/4436200/" target="_blank" rel="noopener">FluxWerks</a></span></td>
+          <td><span class="ymeta">2026-09-24 EA</span></td>
+          <td><span class="tag t-rose">题材与新形态</span></td>
+          <td>—</td>
+          <td>完全可破坏的体素世界 + 流体 / 热力学模拟；暂无中文。</td>
         </tr>
         <tr data-cat="mobile">
-          <td class="name"><a href="https://www.taptap.cn/app/954212" target="_blank" rel="noopener">我在修仙界开工厂</a></td>
-          <td class="when">2026-10-16（TapTap）</td>
-          <td><span class="badge mobile">移动端·轻量</span></td>
-          <td class="mod">懒神工作室</td>
-          <td class="note">用灵鹤 / 灵梭驿站取代传送带；灵气既当能源又当修为；TapTap 9.5。</td>
+          <td><span class="gname"><a href="https://www.taptap.cn/app/954212" target="_blank" rel="noopener">我在修仙界开工厂</a></span></td>
+          <td><span class="ymeta">2026-10-16（TapTap）</span></td>
+          <td><span class="tag t-orange">移动端·轻量</span></td>
+          <td>懒神工作室</td>
+          <td>用灵鹤 / 灵梭驿站取代传送带；灵气既当能源又当修为；TapTap 9.5。</td>
         </tr>
         <tr data-cat="puzzle">
-          <td class="name"><a href="https://store.steampowered.com/app/1459800/" target="_blank" rel="noopener">万物工厂 Fakutori</a></td>
-          <td class="when">2026-12-17</td>
-          <td><span class="badge puzzle">自动化解谜</span></td>
-          <td class="mod">Antoine Latour / Mythwright</td>
-          <td class="note">土 / 水 / 火 / 气 4 元素合成 100+ 元素；传送带、合成器、可编程推杆与 Waka 工友；无生存压力；¥54 首发 8 折，支持中文。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/1459800/" target="_blank" rel="noopener">万物工厂 Fakutori</a></span></td>
+          <td><span class="ymeta">2026-12-17</span></td>
+          <td><span class="tag t-violet">自动化解谜</span></td>
+          <td>Antoine Latour / Mythwright</td>
+          <td>土 / 水 / 火 / 气 4 元素合成 100+ 元素；传送带、合成器、可编程推杆与 Waka 工友；无生存压力；¥54 首发 8 折，支持中文。</td>
         </tr>
         <tr data-cat="theme">
-          <td class="name"><a href="https://store.steampowered.com/app/4279510/" target="_blank" rel="noopener">无凡仙域</a></td>
-          <td class="when">Steam 即将推出（Demo 已开放）</td>
-          <td><span class="badge theme">题材与新形态</span></td>
-          <td class="mod">—</td>
-          <td class="note">体素修仙世界 +「宗门流水线」：能源 → 原料 → 成品；收服神妖当弟子管理关键生产单位。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/4279510/" target="_blank" rel="noopener">无凡仙域</a></span></td>
+          <td><span class="ymeta">Steam 即将推出（Demo 已开放）</span></td>
+          <td><span class="tag t-rose">题材与新形态</span></td>
+          <td>—</td>
+          <td>体素修仙世界 +「宗门流水线」：能源 → 原料 → 成品；收服神妖当弟子管理关键生产单位。</td>
         </tr>
         <tr data-cat="theme">
-          <td class="name">炼萃师</td>
-          <td class="when">2026</td>
-          <td><span class="badge theme">题材与新形态</span></td>
-          <td class="mod">—</td>
-          <td class="note">六边形格子 + 元素炼金，「奇幻版异星工厂」；Steam 特别好评，¥99。</td>
+          <td><span class="gname">炼萃师</span></td>
+          <td><span class="ymeta">2026</span></td>
+          <td><span class="tag t-rose">题材与新形态</span></td>
+          <td>—</td>
+          <td>六边形格子 + 元素炼金，「奇幻版异星工厂」；Steam 特别好评，¥99。</td>
         </tr>
         <tr data-cat="belt">
-          <td class="name"><a href="https://store.steampowered.com/app/3144430/" target="_blank" rel="noopener">Exovia 行星矿业</a></td>
-          <td class="when">2026（免费 Demo）</td>
-          <td><span class="badge belt">俯视流水线</span></td>
-          <td class="mod">—</td>
-          <td class="note">2D 太空自动化 + 零重力惯性物流 + 40+ 小行星资源。</td>
+          <td><span class="gname"><a href="https://store.steampowered.com/app/3144430/" target="_blank" rel="noopener">Exovia 行星矿业</a></span></td>
+          <td><span class="ymeta">2026（免费 Demo）</span></td>
+          <td><span class="tag t-gold">俯视流水线</span></td>
+          <td>—</td>
+          <td>2D 太空自动化 + 零重力惯性物流 + 40+ 小行星资源。</td>
         </tr>
         <tr data-cat="mobile">
-          <td class="name">修仙工业</td>
-          <td class="when">2026（手游 v0.2）</td>
-          <td><span class="badge mobile">移动端·轻量</span></td>
-          <td class="mod">建木</td>
-          <td class="note">文字挂机 + 灵田 / 矿脉 / 傀儡自动化，离线产出。</td>
+          <td><span class="gname">修仙工业</span></td>
+          <td><span class="ymeta">2026（手游 v0.2）</span></td>
+          <td><span class="tag t-orange">移动端·轻量</span></td>
+          <td>建木</td>
+          <td>文字挂机 + 灵田 / 矿脉 / 傀儡自动化，离线产出。</td>
         </tr>
         <tr data-cat="mobile">
-          <td class="name">Builderment</td>
-          <td class="when">移动端（持续更新）</td>
-          <td><span class="badge mobile">移动端·轻量</span></td>
-          <td class="mod">—</td>
-          <td class="note">手机上的极简传送带工厂，触屏「去复杂度」路线的代表。</td>
+          <td><span class="gname">Builderment</span></td>
+          <td><span class="ymeta">移动端（持续更新）</span></td>
+          <td><span class="tag t-orange">移动端·轻量</span></td>
+          <td>—</td>
+          <td>手机上的极简传送带工厂，触屏「去复杂度」路线的代表。</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="footnote">资料截至 2026-12-25。「EA」指抢先体验；好评率、销量、在线人数为各商店 / 媒体在 2026 年内公开显示的近似值，会随时间变化；「—」表示未查到可靠公开信息。部分作品（如《炼金工厂》1.0）Steam 页面日期与发行商公告的北京时间相差一天，表中取「2026-09」这样的月份粒度。</p>
+  <p class="empty" id="emptyHint">没有符合条件的作品，换个关键词或切回「全部」试试。</p>
+  <p class="tnote">资料截至 2026-12-25。「EA」指抢先体验；好评率、销量、在线人数为各商店 / 媒体在 2026 年内公开显示的近似值，会随时间变化；「—」表示未查到可靠公开信息。部分作品（如《炼金工厂》1.0）Steam 页面日期与发行商公告的北京时间相差一天，表中取「2026-09」这样的月份粒度。</p>
 </section>
 
-<section id="trends">
-  <h2><span class="num">06</span>截至 2026 年底的五个观察</h2>
+<section class="sec" id="trends">
+  <div class="sec-head"><span class="num">06</span><h2>截至 2026 年底的五个观察</h2><span class="sub">OBSERVATIONS</span></div>
   <p class="lead">下面每条都先给事实，再给一句本页的判断（明确标注「观察」）。</p>
-  <div class="grid two">
-    <div class="tile trend top-cyan">
-      <span class="no">01</span>
-      <span class="tag cyan">观察 01</span>
-      <h4>元老收官，长线运营成为常态</h4>
+  <div class="grid2">
+    <div class="card" style="border-top:3px solid var(--cyan)">
+      <span class="tag t-cyan">观察 01</span>
+      <h3>元老收官，长线运营成为常态</h3>
       <p>Factorio 2.1（2026-10-23）被官方称为「目前计划中的最后一次大型更新」，之后团队转向修 bug、平台兼容、模组支持与新原型；Satisfactory 在 1.0（2024-09-10）后继续推出主机版（2025-11-04）和 1.2（2026-06）；戴森球计划自 2021-01-21 抢先体验起已五年、仍在更新；Mindustry 在 2026-04-15 发布 v8。</p>
-      <p><span class="k">观察：</span>这个品类的头部作品平均生命周期以「五年」为单位；「抢先体验 + 多年迭代」已是标准发行方式。对新作来说，发布只是开始，而不是结束。</p>
+      <p style="margin-top:10px"><b style="color:var(--ink)">观察：</b>这个品类的头部作品平均生命周期以「五年」为单位；「抢先体验 + 多年迭代」已是标准发行方式。对新作来说，发布只是开始，而不是结束。</p>
     </div>
-    <div class="tile trend top-amber">
-      <span class="no">02</span>
-      <span class="tag amber">观察 02</span>
-      <h4>头部门槛：百万销量与 90 分口碑</h4>
+    <div class="card" style="border-top:3px solid var(--gold)">
+      <span class="tag t-gold">观察 02</span>
+      <h3>头部门槛：百万销量与 90 分口碑</h3>
       <p>戴森球计划销量 &gt;250 万（2026-03 报道）、Steam 97% 好评（约 7.1 万篇）；shapez 2 抢先体验售出 70 万份；炼金工厂 1.0 时销量 &gt;20 万、2,000+ 评测 89%；Factorio《太空时代》数日内约 40 万份、同时在线约 10 万；Satisfactory 1.0 与 Factorio 1.0 的 Metacritic 分别为 91 与 90。</p>
-      <p><span class="k">观察：</span>市场足够大，但 2021 年后头部位置基本被两三个 2D / 3D 大作占住。新作更现实的切入口是题材、轻量、融合玩法或独特物流交互。</p>
+      <p style="margin-top:10px"><b style="color:var(--ink)">观察：</b>市场足够大，但 2021 年后头部位置基本被两三个 2D / 3D 大作占住。新作更现实的切入口是题材、轻量、融合玩法或独特物流交互。</p>
     </div>
-    <div class="tile trend top-violet">
-      <span class="no">03</span>
-      <span class="tag violet">观察 03</span>
-      <h4>「后传送带」实验：机器人、驿站与自然语言</h4>
+    <div class="card" style="border-top:3px solid var(--violet)">
+      <span class="tag t-violet">观察 03</span>
+      <h3>「后传送带」实验：机器人、驿站与自然语言</h3>
       <p>Desynced 抛弃传送带，改用机器人网络 + 可视化逻辑编程（EA 2023-08-15 → 1.0 2026-03-05）；奇迹工厂（2026-09-21）用自然语言文字指令指挥自动机；《我在修仙界开工厂》（2026-10-16）用灵鹤 / 灵梭驿站替代传送带；更早的缺氧、戴森球计划也用无人机 / 物流机。</p>
-      <p><span class="k">观察：</span>「去传送带」不是要取代传送带，而是在解决两件事——后期布线像意大利面，以及触屏 / 移动端不适合铺带。未来更可能是「传送带 + 机器人 + 可编程调度」并存。</p>
+      <p style="margin-top:10px"><b style="color:var(--ink)">观察：</b>「去传送带」不是要取代传送带，而是在解决两件事——后期布线像意大利面，以及触屏 / 移动端不适合铺带。未来更可能是「传送带 + 机器人 + 可编程调度」并存。</p>
     </div>
-    <div class="tile trend top-pink">
-      <span class="no">04</span>
-      <span class="tag pink">观察 04</span>
-      <h4>万物皆可自动化，但换皮不算创新</h4>
+    <div class="card" style="border-top:3px solid var(--rose)">
+      <span class="tag t-rose">观察 04</span>
+      <h3>万物皆可自动化，但换皮不算创新</h3>
       <p>2026 年出现了中世纪炼金（炼金工厂）、修仙（至少四款）、元素合成（万物工厂）、农场（F.E.A.S.T）、魔法（Arcaneering）、体素物理（FluxWerks）、零重力物流（Exovia）。</p>
-      <p><span class="k">观察：</span>判断是不是真创新，看三件事：<strong>物流方式</strong>变没变（传送带 → 机器人 / 管道 / 驿站 / 铁路）、<strong>配方结构</strong>变没变（线性链 → 副产物 / 多层 / 反应）、<strong>目标结构</strong>变没变（固定订单 → 里程碑 / 生存 / 探索）。只换美术的，玩家很快会归类为「换皮工厂」。</p>
+      <p style="margin-top:10px"><b style="color:var(--ink)">观察：</b>判断是不是真创新，看三件事：<strong>物流方式</strong>变没变（传送带 → 机器人 / 管道 / 驿站 / 铁路）、<strong>配方结构</strong>变没变（线性链 → 副产物 / 多层 / 反应）、<strong>目标结构</strong>变没变（固定订单 → 里程碑 / 生存 / 探索）。只换美术的，玩家很快会归类为「换皮工厂」。</p>
     </div>
-    <div class="tile trend top-green">
-      <span class="no">05</span>
-      <span class="tag green">观察 05</span>
-      <h4>节展与平台：从 Steam 硬核圈走向跨平台常驻类型</h4>
+    <div class="card" style="border-top:3px solid var(--green)">
+      <span class="tag t-green">观察 05</span>
+      <h3>节展与平台：从 Steam 硬核圈走向跨平台常驻类型</h3>
       <p>Steam 在 2025 年 7 月举办「自动化游戏节」，Kaizen 等作品随其发售；2026-03-09 至 03-16 是塔防游戏节（工厂 + 塔防的融合作品受益）；2026-09-10 至 09-14（PT）的编程游戏节覆盖「编程、黑客、自动化、计算机、逻辑谜题」；移动端 TapTap 上竖屏修仙工厂等作品密集出现；Satisfactory 也已登陆 PS5 / Xbox。</p>
-      <p><span class="k">观察：</span>自动化已经从「Steam 上的小众硬核模拟」变成跨 PC / 主机 / 移动、跨题材的常驻类型；节日档期与题材标签，正在成为中小作品获得曝光的主要渠道。</p>
+      <p style="margin-top:10px"><b style="color:var(--ink)">观察：</b>自动化已经从「Steam 上的小众硬核模拟」变成跨 PC / 主机 / 移动、跨题材的常驻类型；节日档期与题材标签，正在成为中小作品获得曝光的主要渠道。</p>
     </div>
   </div>
 </section>
 
-<section id="design">
-  <h2><span class="num">07</span>给独立开发者的启示：以 mini-factory 为例</h2>
+<section class="sec" id="design">
+  <div class="sec-head"><span class="num">07</span><h2>给独立开发者的启示：以 mini-factory 为例</h2><span class="sub">LESSONS</span></div>
   <p class="lead">本工作区里有一个用 Godot 4.6 做的原型「mini-factory」：24 × 16 网格、采矿机 / 传送带 / 熔炉 / 仓库四件套，目标是把 15 个铁板和 15 个铜板送进仓库并计时。它很小，但已经是品类的完整最小闭环——拿它当案例，对照上面的品类规律看。</p>
-  <div class="grid two">
-    <div class="tile top-amber">
-      <span class="tag amber">做法 01</span>
-      <h4>先把「源—流—加工—汇」闭环做对</h4>
+  <div class="grid2">
+    <div class="card" style="border-top:3px solid var(--gold)">
+      <span class="tag t-gold">做法 01</span>
+      <h3>先把「源—流—加工—汇」闭环做对</h3>
       <p>mini-factory 已经具备：矿点 → 采矿机（1.0 s / 件）→ 传送带（每 0.16 s 步进）→ 熔炉（1.2 s / 件，最多缓存 2 个原料）→ 仓库 → 计数与胜利。这条链跑通，比多加十种建筑更重要。</p>
     </div>
-    <div class="tile top-cyan">
-      <span class="tag cyan">做法 02</span>
-      <h4>用清晰目标替代长线科技树</h4>
+    <div class="card" style="border-top:3px solid var(--cyan)">
+      <span class="tag t-cyan">做法 02</span>
+      <h3>用清晰目标替代长线科技树</h3>
       <p>15 铁板 + 15 铜板让一局可完成、可计时；商业作品用里程碑（shapez 的几何升级、Factorio 的火箭）做长线牵引。小体量先把「一局」做扎实。</p>
     </div>
-    <div class="tile top-violet">
-      <span class="tag violet">做法 03</span>
-      <h4>自动化必须真的「省事」</h4>
+    <div class="card" style="border-top:3px solid var(--violet)">
+      <span class="tag t-violet">做法 03</span>
+      <h3>自动化必须真的「省事」</h3>
       <p>玩家布置一次后，要能亲眼看到物品自己流动；任何需要反复手动补料的环节，要么只是前期过渡，要么得给出明确理由。让「造完就看着它跑」成为奖励。</p>
     </div>
-    <div class="tile top-green">
-      <span class="tag green">做法 04</span>
-      <h4>让瓶颈看得见</h4>
+    <div class="card" style="border-top:3px solid var(--green)">
+      <span class="tag t-green">做法 04</span>
+      <h3>让瓶颈看得见</h3>
       <p>物品在带上的位置、熔炉进度条、仓库计数、计时器——mini-factory 的视觉反馈方向是对的。玩家要能一眼看出「哪台熔炉在等料、哪条带在堵」，才会想再优化一次。</p>
     </div>
-    <div class="tile top-pink">
-      <span class="tag pink">做法 05</span>
-      <h4>低摩擦建造与手感优先</h4>
+    <div class="card" style="border-top:3px solid var(--rose)">
+      <span class="tag t-rose">做法 05</span>
+      <h3>低摩擦建造与手感优先</h3>
       <p>R 旋转朝向、按住拖动连续放置、右键拆除、悬停显示可放 / 不可放——这些小交互决定玩家愿不愿意反复改线。参考这条品类的共识：改线成本越低，玩家越愿意把工厂「做大再改」。</p>
     </div>
-    <div class="tile top-gray">
-      <span class="tag gray">做法 06</span>
-      <h4>差异化从第一天开始想，但控制范围</h4>
+    <div class="card" style="border-top:3px solid var(--orange)">
+      <span class="tag t-orange">做法 06</span>
+      <h3>差异化从第一天开始想，但控制范围</h3>
       <p>题材（修仙 / 炼金 / 元素）、物流方式（无传送带 / 机器人 / 驿站）、目标结构（计时关卡 vs 沙盒长线）都是低成本切口。别忘了规模：Factorio 从立项到 1.0 用了 8 年（2012-05 → 2020-08），团队 31 人（2024-02）；独立开发应先把首个目标定在「几十秒到几分钟能跑通的一局」。</p>
     </div>
   </div>
 
-  <h3>mini-factory 对照表</h3>
+  <h3 style="margin:30px 0 12px;font-size:18px">mini-factory 对照表</h3>
   <div class="tablewrap">
-    <table>
+    <table style="min-width:720px">
+      <caption class="sr-only">mini-factory 现有设定、对应的品类课题与下一步可选方向对照表</caption>
       <thead>
-        <tr><th>mini-factory 现有设定</th><th>对应的品类课题</th><th>下一步可选方向</th></tr>
+        <tr><th scope="col">mini-factory 现有设定</th><th scope="col">对应的品类课题</th><th scope="col">下一步可选方向</th></tr>
       </thead>
       <tbody>
         <tr><td>24 × 16 网格；铁 / 铜两种矿点（8 格与 7 格）</td><td>有限空间与有限资源点下的布局取舍</td><td>第二张地图、随机矿点、多层平台</td></tr>
@@ -1014,16 +1052,15 @@
     </table>
   </div>
 
-  <div class="callout amber">
-    <h4>一句话</h4>
-    <p>先让一个 30 秒到 1 分钟能跑完的小闭环变得「想再来一次」，再谈题材、科技树和沙盒。mini-factory 已经有闭环了，接下来值得投资的是：目标反馈（评分 / 挑战）、瓶颈可视化，以及一个能让人记住的差异化切口。</p>
+  <div class="callout">
+    <p style="margin:0"><b>一句话</b></p>
+    <p style="margin:6px 0 0">先让一个 30 秒到 1 分钟能跑完的小闭环变得「想再来一次」，再谈题材、科技树和沙盒。mini-factory 已经有闭环了，接下来值得投资的是：目标反馈（评分 / 挑战）、瓶颈可视化，以及一个能让人记住的差异化切口。</p>
   </div>
 </section>
 
-<section id="glossary">
-  <h2><span class="num">08</span>名词对照表</h2>
-  <div class="card">
-    <dl class="gloss">
+<section class="sec" id="glossary">
+  <div class="sec-head"><span class="num">08</span><h2>名词对照表</h2><span class="sub">GLOSSARY</span></div>
+  <dl class="gloss">
       <dt>自动化游戏<br><span style="font-weight:400;font-size:.8rem;color:var(--dim)">Automation game</span></dt>
       <dd>又称工厂自动化 / 流水线建造游戏（factory automation / factory-building games）。以搭建并持续优化自动运转的生产系统为核心玩法的游戏总称。</dd>
       <dt>The factory must grow</dt>
@@ -1043,15 +1080,14 @@
       <dt>抢先体验（Early Access）</dt>
       <dd>先卖出可玩版本、再持续更新的发行模式。本页多数中大型作品都走过「EA 数年 → 1.0」：shapez 2 约 20 个月，Desynced 约 31 个月，Factorio 约 4 年半，戴森球计划 5 年仍在 EA。</dd>
     </dl>
-  </div>
 </section>
 
 </main>
 
 <footer id="sources">
-  <div class="fin">
+  <div class="foot-in">
     <h2>Sources / 参考来源</h2>
-    <p class="fin-sub">所有事实性数据（日期、版本、销量、好评率、活动档期）均来自下列公开页面；「本页观察 / 本页建议」为整理者的分析，不冒充文献结论。</p>
+    <p class="fmeta">资料截至 2026-12-25 · 所有事实性数据（日期、版本、销量、好评率、活动档期）均来自下列公开页面；「本页观察 / 本页建议」为整理者的分析，不冒充文献结论。</p>
     <div class="srcgrid">
       <div class="srcgroup">
         <h3>起源、定义与早期谱系</h3>
@@ -1108,52 +1144,69 @@
         </ul>
       </div>
     </div>
-    <p class="meta">
-      资料截至 2026-12-25 · 单文件离线页面，可打印为 PDF（浏览器「打印 → 另存为 PDF」，打印样式已优化）<br>
-      同系列页面：<a href="https://deelue.github.io/game-genre/" target="_blank" rel="noopener">像素地牢属于什么游戏？— Roguelike / 肉鸽谱系全解</a>
-    </p>
+    <div class="series">
+      <a href="https://deelue.github.io/game-genre/" target="_blank" rel="noopener"><em>RELATED / 同系列</em><b>像素地牢属于什么游戏？— Roguelike / 肉鸽谱系全解</b><span>类型科普、柏林诠释、发展史与 140+ 改版谱系</span></a>
+      <a href="https://deelue.github.io/rpg-maker-jrpgs/" target="_blank" rel="noopener"><em>RELATED / 同系列</em><b>RPG MAKER 优秀 JRPG 全景 · 1990—2026</b><span>引擎编年、五个时代、七条分支与 26 部代表作</span></a>
+    </div>
+    <div class="copy">
+      <span>资料截至 2026-12-25</span>
+      <span>单文件离线页面，可打印为 PDF（浏览器「打印 → 另存为 PDF」，打印样式已优化）</span>
+      <span>仓库：<a href="https://github.com/Deelue/automation-games" target="_blank" rel="noopener">Deelue/automation-games</a></span>
+    </div>
   </div>
 </footer>
-
-<button class="totop" id="totop" type="button" aria-label="回到顶部">↑</button>
-
+<button class="totop" id="totop" type="button" aria-label="回到顶部">&#9650;</button>
 <script>
 (function(){
-  var filter = document.getElementById('filter');
-  var table = document.getElementById('worksTable');
-  if (filter && table) {
-    var rows = Array.prototype.slice.call(table.tBodies[0].rows);
-    filter.addEventListener('click', function(e){
-      var btn = e.target.closest('button[data-cat]');
-      if (!btn) return;
-      var cat = btn.getAttribute('data-cat');
-      Array.prototype.forEach.call(filter.querySelectorAll('button'), function(b){
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      rows.forEach(function(tr){
-        var cats = (tr.getAttribute('data-cat') || '').split(/\s+/);
-        tr.classList.toggle('hidden', cat !== 'all' && cats.indexOf(cat) === -1);
-      });
-    });
+  var doc=document.documentElement;
+  var bar=document.getElementById('progress');
+  var top=document.getElementById('totop');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onScroll(){
+    var max=doc.scrollHeight-doc.clientHeight;
+    var y=window.scrollY||window.pageYOffset||doc.scrollTop||0;
+    if(bar)bar.style.width=(max>0?Math.min(100,y/max*100):0)+'%';
+    if(top)top.classList.toggle('show',y>560);
   }
-
-  var top = document.getElementById('totop');
-  var bar = document.getElementById('progressBar');
-  var onScroll = function(){
-    var y = window.scrollY || window.pageYOffset || 0;
-    if (top) top.classList.toggle('on', y > 700);
-    if (bar) {
-      var h = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
-    }
-  };
-  window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
   onScroll();
-  if (top) {
-    top.addEventListener('click', function(){
-      window.scrollTo({top:0, behavior:'smooth'});
+  if(top)top.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
+
+  var table=document.getElementById('worksTable');
+  if(table){
+    var rows=Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+    var btns=Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+    var input=document.getElementById('searchInput');
+    var count=document.getElementById('count');
+    var empty=document.getElementById('emptyHint');
+    var cat='all';
+    var apply=function(){
+      var q=(input&&input.value?input.value:'').trim().toLowerCase();
+      var shown=0;
+      rows.forEach(function(tr){
+        var cats=(tr.getAttribute('data-cat')||'').split(/\s+/);
+        var okCat=(cat==='all'||cats.indexOf(cat)!==-1);
+        var okQ=(!q||(tr.textContent||'').toLowerCase().indexOf(q)!==-1);
+        var ok=okCat&&okQ;
+        tr.classList.toggle('hidden',!ok);
+        if(ok)shown++;
+      });
+      if(count)count.textContent=String(shown);
+      if(empty)empty.classList.toggle('show',shown===0);
+    };
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        cat=b.getAttribute('data-filter')||b.getAttribute('data-cat')||'all';
+        btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+        apply();
+      });
     });
+    if(input){
+      input.addEventListener('input',apply);
+      input.addEventListener('search',apply);
+    }
+    apply();
   }
 })();
 </script>
